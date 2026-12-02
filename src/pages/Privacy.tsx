@@ -8,6 +8,7 @@ import { setPageMeta } from "../lib/pageMeta"
 const linkClass =
   "font-semibold text-terracotta underline decoration-2 underline-offset-4 hover:text-ink"
 const calloutClass = "border-2 border-terracotta bg-terracotta/10 p-6"
+const externalLinkProps = { target: "_blank", rel: "noopener noreferrer" } as const
 const calloutTextClass = "text-base leading-relaxed text-ink/90 md:text-lg"
 
 const collectedItems: { label: string; description: string; why: string }[] = [
@@ -61,7 +62,7 @@ export default function Privacy() {
   useEffect(() => {
     setPageMeta(
       "Privacy Collection Notice — Good Noise Project",
-      "What personal information Good Noise Project collects when you book a workshop, why we collect it, who sees it, and how to access, correct or delete it.",
+      "What personal information Good Noise Project collects when you book a workshop or use this website, why we collect it, who sees it, and how to opt out, access, correct or delete it.",
     )
   }, [])
 
@@ -77,7 +78,7 @@ export default function Privacy() {
             Privacy Collection Notice
           </h1>
           <p className="mt-4 font-body text-sm text-ink/60">
-            Last updated: 19 October 2026 · Next review: 19 October 2027
+            Last updated: 2 December 2026 · Next review: 2 December 2027
           </p>
 
           <div className="mt-12 space-y-10 text-base leading-relaxed text-ink/80 md:text-lg">
@@ -133,8 +134,10 @@ export default function Privacy() {
                   details.
                 </p>
                 <p>
-                  We only collect what we need to run the program safely. We
-                  don't collect anything for advertising or profiling.
+                  We only collect what we need to run the program safely. Our
+                  website also uses advertising and analytics tools that
+                  collect limited technical information from visitors. These
+                  are described under "Website" below.
                 </p>
               </div>
             </div>
@@ -152,15 +155,31 @@ export default function Privacy() {
                     website and stores form submissions.
                   </li>
                   <li>
-                    <strong className="font-semibold text-ink">Our email provider</strong>{" "}
-                    carries our correspondence with you.
+                    <strong className="font-semibold text-ink">Brevo</strong> is our email
+                    provider. It sends our emails and holds the mailing list and
+                    booking contact lists.
+                  </li>
+                  <li>
+                    <strong className="font-semibold text-ink">Meta (Facebook and Instagram)</strong>{" "}
+                    receives website visit and booking data through the Meta Pixel, so we
+                    can measure our ads. See "Website" below.
+                  </li>
+                  <li>
+                    <strong className="font-semibold text-ink">Google</strong> receives
+                    website visit data through Google Analytics, and supplies the fonts
+                    this website uses. See "Website" below.
+                  </li>
+                  <li>
+                    <strong className="font-semibold text-ink">YouTube</strong> serves the
+                    video on our About page, if you play it.
                   </li>
                 </ul>
                 <p>
-                  That's it. We don't sell your information, share it with
-                  marketing companies, or pass it to anyone else — except
-                  where we're required by law to do so, or where there's a
-                  serious and immediate risk to someone's safety.
+                  We don't sell your information. Apart from the website tools
+                  described below, we don't share it with marketing companies
+                  or pass it to anyone else — except where we're required by
+                  law to do so, or where there's a serious and immediate risk
+                  to someone's safety.
                 </p>
               </div>
             </div>
@@ -253,13 +272,121 @@ export default function Privacy() {
 
             <div>
               <h2 className="font-display text-2xl text-ink sm:text-3xl">Website</h2>
-              <div className="mt-4 space-y-3">
+              <div className="mt-4 space-y-5">
                 <p>
-                  Our website uses only what's needed to make it work and to
-                  understand basic traffic patterns. We don't run
-                  advertising trackers and we don't build profiles of
-                  visitors.
+                  Here's what this website uses, so you can decide what you're
+                  comfortable with.
                 </p>
+                <div>
+                  <p>
+                    <strong className="font-semibold text-ink">Meta Pixel (advertising measurement)</strong>{" "}
+                    — a small piece of code from Meta, the company behind Facebook and
+                    Instagram. It runs on every page and tells Meta when a page is
+                    viewed, along with technical details such as your IP address,
+                    browser and device. It also reports when a booking is completed,
+                    including the booking amount. After a payment, our website's
+                    server also sends Meta the booking amount and a scrambled
+                    (hashed) version of the email address used at checkout.
+                  </p>
+                  <p className="mt-1 text-sm text-ink/70">
+                    <em>Why:</em> to measure how our Facebook and Instagram ads are
+                    performing and to show our ads to the people most likely to be
+                    interested. Meta may combine this with information it already
+                    holds about you. See{" "}
+                    <a
+                      href="https://www.facebook.com/privacy/policy/"
+                      {...externalLinkProps}
+                      className={linkClass}
+                    >
+                      Meta's privacy policy
+                    </a>
+                    .
+                  </p>
+                </div>
+                <div>
+                  <p>
+                    <strong className="font-semibold text-ink">Google Analytics (traffic measurement)</strong>{" "}
+                    — a Google tool that records which pages are visited and basic
+                    technical details such as device, browser and approximate location.
+                  </p>
+                  <p className="mt-1 text-sm text-ink/70">
+                    <em>Why:</em> to understand how people find and use the website. See{" "}
+                    <a
+                      href="https://policies.google.com/privacy"
+                      {...externalLinkProps}
+                      className={linkClass}
+                    >
+                      Google's privacy policy
+                    </a>
+                    .
+                  </p>
+                </div>
+                <p>
+                  <strong className="font-semibold text-ink">Google Fonts</strong> — the
+                  website loads its fonts from Google, so your IP address is sent to
+                  Google when a page loads.
+                </p>
+                <p>
+                  <strong className="font-semibold text-ink">YouTube video</strong> — our
+                  About page embeds a video using YouTube's privacy-enhanced mode, which
+                  is designed to avoid storing tracking information unless you play the
+                  video.
+                </p>
+                <p>
+                  <strong className="font-semibold text-ink">Forms</strong> — contact,
+                  enquiry, booking and mailing list forms are processed by Netlify,
+                  which stores the submissions for us. Mailing list sign-ups (your email
+                  and, if you give it, your first name) are also added to our Brevo
+                  mailing list. Anyone who books is added to a Brevo list for that
+                  program.
+                </p>
+                <p>
+                  <strong className="font-semibold text-ink">Cookies and storage</strong> —
+                  we don't set cookies of our own. Meta and Google may set cookies or
+                  similar identifiers in your browser. We also save small flags in your
+                  browser's local storage, such as whether you've dismissed our mailing
+                  list pop-up or started a booking, so we don't ask you twice. These stay
+                  on your device.
+                </p>
+                <div>
+                  <p>
+                    <strong className="font-semibold text-ink">How to opt out</strong>
+                  </p>
+                  <ul className="mt-2 list-disc space-y-2 pl-6">
+                    <li>
+                      Block or clear cookies and trackers in your browser settings, or use
+                      a tracker-blocking extension. The website still works if they're
+                      blocked.
+                    </li>
+                    <li>
+                      Manage the ads you see through{" "}
+                      <a
+                        href="https://www.facebook.com/adpreferences/ad_settings"
+                        {...externalLinkProps}
+                        className={linkClass}
+                      >
+                        Meta's ad preferences
+                      </a>
+                      .
+                    </li>
+                    <li>
+                      Turn off Google Analytics with Google's{" "}
+                      <a
+                        href="https://tools.google.com/dlpage/gaoptout"
+                        {...externalLinkProps}
+                        className={linkClass}
+                      >
+                        browser add-on
+                      </a>
+                      .
+                    </li>
+                    <li>
+                      {linkifyContact(
+                        "Or email dave@goodnoiseproject.com.au and we'll help.",
+                      )}
+                    </li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>

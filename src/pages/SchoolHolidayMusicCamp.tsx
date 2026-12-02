@@ -4,7 +4,7 @@
 // URL — the current program is shown as a swappable card in "What's Coming
 // Up" (src/data/upcomingProgram.ts), not baked into the page copy, so this
 // page survives past the current program's dates without a rewrite.
-import { useEffect } from "react"
+import { useEffect, type ReactNode } from "react"
 import { Link } from "react-router-dom"
 import Header from "../components/Header"
 import Footer from "../components/Footer"
@@ -21,9 +21,9 @@ import logoAsset from "../assets/logo/good-noise-logo.png"
 
 const PAGE_TITLE = "School Holiday Music Camp Perth | Ages 13–17 | Good Noise"
 const PAGE_DESCRIPTION =
-  "Two-day school holiday music camps in Perth for ages 13–17. Write and jam an original song with a small group. Next: summer holidays 2026–27 — register your interest."
+  "School holiday music camps in Perth for ages 13–17. Write and jam an original song with a small group. Next: summer holidays 2026–27 — register your interest."
 const CANONICAL_PATH = "/school-holiday-music-camp-perth"
-const christmasJamPhoto = workshopCardPhotos["summer-holidays-2026-27"]
+const summerJamPhoto = workshopCardPhotos["summer-holidays-2026-27"]
 
 const whatHappens: { bold: string; rest: string }[] = [
   {
@@ -64,12 +64,13 @@ const waHolidayDates = [
 ]
 
 // Plain q/a strings double as both the visible FAQ copy (rendered through
-// linkifyEmail below) and the FAQPage structured-data text, so the two can't
-// drift apart.
-const faqs: { q: string; a: string }[] = [
+// linkifyEmail / the optional `links` below) and the FAQPage structured-data
+// text, so the two can't drift apart. Each `links` entry's `text` must appear
+// verbatim in `a`.
+const faqs: { q: string; a: string; links?: { text: string; to: string }[] }[] = [
   {
     q: "What is a school holiday music camp?",
-    a: "It's a short, intensive music program that runs during the school holidays rather than as weekly term lessons. Ours is two full days in Perth: a small group of teenagers writes an original song together and spends the second day jamming it out as a band. No theory, no assessment.",
+    a: "It's a short, intensive music program that runs during the school holidays rather than as weekly term lessons. A small group of teenagers writes an original song together and jams it out as a band. No theory, no assessment.",
   },
   {
     q: "What ages is this for?",
@@ -77,15 +78,18 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Where in Perth is it held?",
-    a: "Our spring 2026 program ran in North Perth. The venue for the summer program is being locked in now — register your interest and you'll hear it first.",
+    a: "Venues change from program to program. Check our current programs for dates, venues and prices.",
+    links: [{ text: "Check our current programs", to: "/workshops" }],
   },
   {
-    q: "When are the summer 2026–27 school holidays in WA?",
-    a: "Term 4 finishes on Thursday 17 December 2026 and the summer holidays run from Friday 18 December 2026 to Sunday 31 January 2027. Our next program runs during that break — dates are being confirmed now, and everyone who registers interest hears them first.",
+    q: "When do the programs run?",
+    a: "We run programs during the WA school holidays. Check our current programs for dates, venues and prices.",
+    links: [{ text: "Check our current programs", to: "/workshops" }],
   },
   {
     q: "How much does it cost?",
-    a: "Pricing for the summer program will be announced with the dates (our spring 2026 program was $80 for both days). Free and part scholarships are always available, no questions asked. Just email dave@goodnoiseproject.com.au.",
+    a: "Prices change from program to program. Check our current programs for dates, venues and prices.",
+    links: [{ text: "Check our current programs", to: "/workshops" }],
   },
   {
     q: "Does my teen need to already play an instrument?",
@@ -105,13 +109,36 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Is financial help available?",
-    a: "We have a no-questions-asked scholarship policy to ensure our workshops are accessible to everyone who wants to participate. If the cost presents a significant financial barrier, please reach out to dave@goodnoiseproject.com.au for a partial or full scholarship.",
+    a: "Cost a barrier? Feel free to get in touch for a chat.",
+    links: [{ text: "Cost a barrier? Feel free to get in touch for a chat.", to: "/contact" }],
   },
   {
-    q: "What if these dates don't work for us?",
+    q: "What if the dates don't work for us?",
     a: "Join the mailing list on our Stay in Touch page and we'll let you know as soon as the next program is announced.",
+    links: [{ text: "Stay in Touch page", to: "/stay-in-touch" }],
   },
 ]
+
+const faqLinkClass =
+  "font-semibold text-terracotta underline decoration-2 underline-offset-4 hover:text-ink"
+
+function renderFaqAnswer(item: (typeof faqs)[number]) {
+  if (!item.links) return linkifyEmail(item.a)
+  const parts: ReactNode[] = []
+  let rest = item.a
+  item.links.forEach((link, i) => {
+    const at = rest.indexOf(link.text)
+    parts.push(rest.slice(0, at))
+    parts.push(
+      <Link key={i} to={link.to} className={faqLinkClass}>
+        {link.text}
+      </Link>,
+    )
+    rest = rest.slice(at + link.text.length)
+  })
+  parts.push(rest)
+  return parts
+}
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
@@ -228,11 +255,11 @@ export default function SchoolHolidayMusicCamp() {
             </div>
 
             <PhotoImage
-              src={christmasJamPhoto.src}
-              alt={christmasJamPhoto.alt}
+              src={summerJamPhoto.src}
+              alt={summerJamPhoto.alt}
               aspect="aspect-[4/5]"
               className="border-2 border-ink"
-              objectPosition={christmasJamPhoto.objectPosition}
+              objectPosition={summerJamPhoto.objectPosition}
             />
           </div>
         </div>
@@ -530,21 +557,7 @@ export default function SchoolHolidayMusicCamp() {
               <div key={item.q} className="gn-card-flat">
                 <h3 className="font-body font-bold text-base text-ink md:text-lg">{item.q}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-ink/80 md:text-base">
-                  {item.q === "What if these dates don't work for us?" ? (
-                    <>
-                      Join the mailing list on our{" "}
-                      <Link
-                        to="/stay-in-touch"
-                        className="font-semibold text-terracotta underline decoration-2 underline-offset-4 hover:text-ink"
-                      >
-                        Stay in Touch page
-                      </Link>{" "}
-                      and we'll let you know as soon as the next program is
-                      announced.
-                    </>
-                  ) : (
-                    linkifyEmail(item.a)
-                  )}
+                  {renderFaqAnswer(item)}
                 </p>
               </div>
             ))}

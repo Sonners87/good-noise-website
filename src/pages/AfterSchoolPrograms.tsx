@@ -39,7 +39,7 @@ const cardPhotos: Record<string, string> = {
 
 const PAGE_TITLE = "After-School Music Programs in Perth for Councils and Schools | Good Noise Project"
 const PAGE_DESCRIPTION =
-  "Weekly songwriting, jamming and recording programs for young people aged 11 to 18. We travel to your venue anywhere in Perth and run every session, or run it with your staff."
+  "Weekly songwriting, jamming and recording programs for young people aged 10–18. We travel to your venue anywhere in Perth and run every session, or run it with your staff."
 
 const structuredData = [
   {
@@ -50,7 +50,7 @@ const structuredData = [
     url: `${SITE_URL}/after-school-programs`,
     provider: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Good Noise Project" },
     areaServed: { "@type": "City", name: "Perth" },
-    audience: { "@type": "PeopleAudience", suggestedMinAge: 11, suggestedMaxAge: 18 },
+    audience: { "@type": "PeopleAudience", suggestedMinAge: 10, suggestedMaxAge: 18 },
   },
 ]
 

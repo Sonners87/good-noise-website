@@ -88,7 +88,7 @@ export const programs = {
 export const whoFor = {
   heading: "Who it's for",
   items: [
-    { label: "Ages", text: "Anywhere from 11 to 18." },
+    { label: "Ages", text: "Ages 10–18." },
     { label: "Experience", text: "Participants need some playing behind them. A few chords, a basic beat or being comfortable singing is plenty." },
     { label: "Instruments", text: "Participants bring their own where they can. If that's tricky, let us know and we'll sort something out." },
     { label: "Hosts", text: "Local councils and youth centres, schools (government, Catholic and independent), youth organisations and community groups." },
