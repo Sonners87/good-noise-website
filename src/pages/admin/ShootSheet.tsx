@@ -15,6 +15,12 @@ type Participant = {
 export default function ShootSheet() {
   useEffect(() => {
     document.title = "Shoot Sheet — Good Noise Project"
+    // Internal tool — keep it out of search.
+    const robots = document.createElement("meta")
+    robots.name = "robots"
+    robots.content = "noindex"
+    document.head.appendChild(robots)
+    return () => robots.remove()
   }, [])
 
   const [accessKey, setAccessKey] = useState("")

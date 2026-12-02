@@ -1,6 +1,5 @@
 // Reusable summer 2026–27 program page, driven entirely by a ProgramConfig
 // (src/content/programs.ts). Routed at /workshops/summer-holidays-2026-27/:program.
-import { useEffect } from "react"
 import { Link, useParams } from "react-router-dom"
 import Header from "../components/Header"
 import Footer from "../components/Footer"
@@ -15,50 +14,28 @@ import { ProgramImage, ProgramVideo } from "../components/ProgramMedia"
 import NotFound from "./NotFound"
 import { programs, HUB_PATH, type ProgramConfig } from "../content/programs"
 import { linkifyEmail } from "../lib/linkifyEmail"
-import { setLandingPageMeta, SITE_URL } from "../lib/pageMeta"
+import { usePageSeo } from "../lib/seo/usePageSeo"
+import { faqPageSchema } from "../lib/seo/schema"
+import { programBreadcrumbSchema, programEventSchema, programOgImage } from "../lib/seo/programSeo"
 import facilitatorPhoto from "../assets/images/dave-bio.webp"
-
-function eventSchema(p: ProgramConfig) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Event",
-    name: p.name,
-    description: p.meta.description,
-    startDate: p.startISO,
-    endDate: p.endISO,
-    eventStatus: "https://schema.org/EventScheduled",
-    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-    typicalAgeRange: "13-17",
-    maximumAttendeeCapacity: p.maxGroup,
-    location: {
-      "@type": "Place",
-      name: p.venueName,
-      address: { "@type": "PostalAddress", ...p.venueAddress },
-    },
-    organizer: { "@type": "Organization", name: "Good Noise Project", url: SITE_URL },
-    offers: {
-      "@type": "Offer",
-      price: String(p.priceDollars),
-      priceCurrency: "AUD",
-      url: `${SITE_URL}${p.path}`,
-      availability: "https://schema.org/InStock",
-    },
-  }
-}
 
 export default function ProgramPage() {
   const { program: programSlug } = useParams<{ program: string }>()
   const p = programSlug ? programs[programSlug] : undefined
 
-  useEffect(() => {
-    if (!p) return
-    setLandingPageMeta(p.meta.title, p.meta.description, {
-      canonicalPath: p.path,
-      structuredData: [eventSchema(p)],
-    })
-  }, [p])
-
   if (!p) return <NotFound />
+  return <Program p={p} />
+}
+
+function Program({ p }: { p: ProgramConfig }) {
+  usePageSeo({
+    title: p.meta.title,
+    description: p.meta.description,
+    path: p.path,
+    image: programOgImage(p),
+    // FAQ text is the same p.faqs array rendered in the FAQ section below.
+    schema: [programEventSchema(p), faqPageSchema(p.faqs), programBreadcrumbSchema(p)],
+  })
 
   const infoRows = [
     { label: "When", value: p.dates },

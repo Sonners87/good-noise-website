@@ -4,17 +4,8 @@
 // naming the file to add; production renders nothing (no empty boxes).
 import { SHOW_PLACEHOLDERS } from "./afterschool/Placeholder"
 import type { MediaImage, MediaVideo } from "../content/programs"
-
-const assetUrls = import.meta.glob("../assets/programs/*", {
-  eager: true,
-  query: "?url",
-  import: "default",
-}) as Record<string, string>
-
-function resolveAsset(file?: string): string | undefined {
-  if (!file) return undefined
-  return assetUrls[`../assets/programs/${file}`]
-}
+import { resolveProgramAsset as resolveAsset } from "../lib/programAssets"
+import { imageSize } from "../lib/imageSize"
 
 function EmptySlot({ label, file, aspect }: { label: string; file: string; aspect: string }) {
   if (!SHOW_PLACEHOLDERS) return null
@@ -52,6 +43,7 @@ export function ProgramImage({
       <img
         src={src}
         alt={image.alt}
+        {...imageSize(src)}
         loading="lazy"
         decoding="async"
         style={objectPosition ? { objectPosition } : undefined}
@@ -70,6 +62,7 @@ export function ProgramPhoto({ image, className = "" }: { image: MediaImage; cla
     <img
       src={src}
       alt={image.alt}
+      {...imageSize(src)}
       loading="lazy"
       decoding="async"
       className={`block h-auto w-full ${className}`}

@@ -1,8 +1,15 @@
 import Header from "../components/Header"
 import Footer from "../components/Footer"
 import PillButton from "../components/PillButton"
+import { usePageSeo } from "../lib/seo/usePageSeo"
 
 export default function NotFound() {
+  usePageSeo({
+    title: "Page Not Found | Good Noise Project",
+    description: "That page doesn't exist, or has moved.",
+    noindex: true,
+  })
+
   return (
     <>
       <div className="bg-brand">

@@ -1,3 +1,5 @@
+import { imageSize } from "../lib/imageSize"
+
 type PhotoImageProps = {
   src: string
   alt: string
@@ -8,6 +10,8 @@ type PhotoImageProps = {
   /** Scales the image up within its frame for a tighter, more cropped-in
       feel — pair with an off-centre `objectPosition` rather than "center". */
   zoom?: boolean
+  /** Above the fold: load straight away at high priority instead of lazily. */
+  priority?: boolean
 }
 
 export default function PhotoImage({
@@ -18,6 +22,7 @@ export default function PhotoImage({
   objectPosition = "center",
   tint = false,
   zoom = false,
+  priority = false,
 }: PhotoImageProps) {
   return (
     <div
@@ -26,9 +31,12 @@ export default function PhotoImage({
       <img
         src={src}
         alt={alt}
+        {...imageSize(src)}
         className={`h-full w-full object-cover ${tint ? "grayscale contrast-125" : ""} ${zoom ? "scale-125" : ""}`}
         style={{ objectPosition }}
-        loading="lazy"
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : undefined}
+        decoding="async"
       />
       {tint && (
         <div

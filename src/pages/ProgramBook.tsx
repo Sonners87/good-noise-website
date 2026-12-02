@@ -11,6 +11,7 @@ import Placeholder, { SHOW_PLACEHOLDERS } from "../components/afterschool/Placeh
 import NotFound from "./NotFound"
 import { programs } from "../content/programs"
 import { trackMetaEvent } from "../lib/metaPixel"
+import { usePageSeo } from "../lib/seo/usePageSeo"
 
 export default function ProgramBook() {
   const { program: programSlug } = useParams<{ program: string }>()
@@ -22,15 +23,12 @@ export default function ProgramBook() {
   const stripeReady = Boolean(p && !p.stripeUrl.includes("PLACEHOLDER"))
   const showForm = stripeReady || SHOW_PLACEHOLDERS
 
-  useEffect(() => {
-    if (!p) return
-    document.title = `Book Your Place — ${p.place} | Good Noise Project`
-    const robots = document.createElement("meta")
-    robots.name = "robots"
-    robots.content = "noindex"
-    document.head.appendChild(robots)
-    return () => robots.remove()
-  }, [p])
+  usePageSeo({
+    title: p ? `Book Your Place: ${p.place} | Good Noise Project` : "Page Not Found | Good Noise Project",
+    description: p?.meta.description ?? "",
+    path: p?.bookPath,
+    noindex: true,
+  })
 
   useEffect(() => {
     if (p && showForm) trackMetaEvent("InitiateCheckout")

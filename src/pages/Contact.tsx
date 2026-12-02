@@ -1,13 +1,16 @@
-import { useEffect } from "react"
 import PageHero from "../components/PageHero"
 import Footer from "../components/Footer"
 import ContactForm from "../components/ContactForm"
 import StayInLoop from "../components/StayInLoop"
+import { usePageSeo } from "../lib/seo/usePageSeo"
 
 export default function Contact() {
-  useEffect(() => {
-    document.title = "Contact — Good Noise Project"
-  }, [])
+  usePageSeo({
+    title: "Contact Us | Good Noise Project",
+    description:
+      "Get in touch with Good Noise Project in Perth about workshops, bookings or anything else. No question's too small, and getting in touch doesn't commit you.",
+    path: "/contact",
+  })
 
   return (
     <>

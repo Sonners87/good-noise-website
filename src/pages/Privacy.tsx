@@ -1,9 +1,9 @@
-import { useEffect, type ReactNode } from "react"
+import type { ReactNode } from "react"
 import { Link } from "react-router-dom"
 import Header from "../components/Header"
 import Footer from "../components/Footer"
 import { linkifyContact } from "../lib/linkifyEmail"
-import { setPageMeta } from "../lib/pageMeta"
+import { usePageSeo } from "../lib/seo/usePageSeo"
 
 const linkClass =
   "font-semibold text-terracotta underline decoration-2 underline-offset-4 hover:text-ink"
@@ -59,12 +59,12 @@ const retentionRows: { label: string; value: ReactNode }[] = [
 ]
 
 export default function Privacy() {
-  useEffect(() => {
-    setPageMeta(
-      "Privacy Collection Notice — Good Noise Project",
-      "What personal information Good Noise Project collects when you book a workshop or use this website, why we collect it, who sees it, and how to opt out, access, correct or delete it.",
-    )
-  }, [])
+  usePageSeo({
+    title: "Privacy Collection Notice | Good Noise Project",
+    description:
+      "What personal information Good Noise Project collects when you book or use this website, why, who sees it, and how to access, correct or delete it.",
+    path: "/privacy",
+  })
 
   return (
     <>

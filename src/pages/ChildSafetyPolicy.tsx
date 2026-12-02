@@ -1,16 +1,19 @@
-import { useEffect } from "react"
 import { Link } from "react-router-dom"
 import Header from "../components/Header"
 import Footer from "../components/Footer"
+import { usePageSeo } from "../lib/seo/usePageSeo"
 import Placeholder, { SHOW_PLACEHOLDERS } from "../components/afterschool/Placeholder"
 
 const linkClass =
   "font-semibold text-terracotta underline decoration-2 underline-offset-4 hover:text-ink"
 
 export default function ChildSafetyPolicy() {
-  useEffect(() => {
-    document.title = "Child Safety Policy — Good Noise Project"
-  }, [])
+  usePageSeo({
+    title: "Child Safety Policy | Good Noise Project",
+    description:
+      "How Good Noise Project keeps young people safe at its music workshops in Perth, following the National Principles for Child Safe Organisations.",
+    path: "/child-safety-policy",
+  })
 
   return (
     <>

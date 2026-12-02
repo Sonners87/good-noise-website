@@ -1,20 +1,19 @@
-import { useEffect } from "react"
 import Header from "../components/Header"
 import Footer from "../components/Footer"
 import Placeholder, { SHOW_PLACEHOLDERS } from "../components/afterschool/Placeholder"
 import { linkifyContact } from "../lib/linkifyEmail"
-import { setPageMeta } from "../lib/pageMeta"
+import { usePageSeo } from "../lib/seo/usePageSeo"
 
 const calloutClass = "border-2 border-terracotta bg-terracotta/10 p-6"
 const calloutTextClass = "text-base leading-relaxed text-ink/90 md:text-lg"
 
 export default function PhotographyPolicy() {
-  useEffect(() => {
-    setPageMeta(
-      "Photography, Filming and Recording Policy — Good Noise Project",
+  usePageSeo({
+    title: "Photography, Filming and Recording Policy | Good Noise",
+    description:
       "What Good Noise Project photographs and records at workshops, how consent works, how images are stored, and how to withdraw permission at any time.",
-    )
-  }, [])
+    path: "/photography-policy",
+  })
 
   return (
     <>

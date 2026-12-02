@@ -2,6 +2,7 @@ import { useState } from "react"
 import { Link } from "react-router-dom"
 import logo from "../assets/logo/good-noise-logo.png"
 import logoBlack from "../assets/logo/good-noise-logo-black.png"
+import { imageSize } from "../lib/imageSize"
 import { workshops, upcomingWorkshopSlug } from "../content/workshops"
 import InstagramIcon from "./icons/InstagramIcon"
 
@@ -143,6 +144,7 @@ export default function Header({ tone = "onDark" }: { tone?: HeaderTone } = {}) 
           <img
             src={onAcid ? logoBlack : logo}
             alt="Good Noise Project"
+            {...imageSize(onAcid ? logoBlack : logo)}
             className="h-11 w-auto md:h-16"
           />
         </a>

@@ -83,6 +83,8 @@ export type ProgramConfig = {
   stripeUrl: string
   startISO: string
   endISO: string
+  /** Same hours every day (24h), for the Event schema's daily schedule. */
+  dailyTimes: { start: string; end: string }
 
   costNote: string
   /** First intro paragraph, shown as a large statement band (same treatment
@@ -193,6 +195,7 @@ export const northPerth: ProgramConfig = {
   stripeUrl: NORTH_PERTH_STRIPE_URL,
   startISO: "2026-12-21T09:30:00+08:00",
   endISO: "2026-12-22T14:30:00+08:00",
+  dailyTimes: { start: "09:30", end: "14:30" },
 
   costNote: "Cost a barrier? Feel free to get in touch for a chat — dave@goodnoiseproject.com.au",
 
@@ -266,9 +269,9 @@ export const northPerth: ProgramConfig = {
   refundPolicy: sharedRefundPolicy,
 
   meta: {
-    title: "Teen Music Program North Perth – Summer Holidays Dec 2026 | Good Noise Project",
+    title: "School Holiday Music Program North Perth | Good Noise",
     description:
-      "Two days writing an original song and jamming as a band. Player 1 Music School, North Perth, 21–22 Dec 2026. Ages 13–17, max 12, $180.",
+      "A two-day school holiday music program in North Perth, 21–22 Dec 2026. Ages 13–17 write and record an original song. Some playing experience needed. $180.",
   },
   subscribeSource: "program-summer-2026-27-north-perth",
 
@@ -350,6 +353,7 @@ export const cockburn: ProgramConfig = {
   stripeUrl: COCKBURN_STRIPE_URL,
   startISO: "2027-01-11T09:30:00+08:00",
   endISO: "2027-01-13T14:30:00+08:00",
+  dailyTimes: northPerth.dailyTimes,
 
   costNote: northPerth.costNote,
 
@@ -435,10 +439,9 @@ export const cockburn: ProgramConfig = {
   refundPolicy: sharedRefundPolicy,
 
   meta: {
-    title:
-      "Teen Jam Program Cockburn – Summer Holidays Jan 2027 | Good Noise Project",
+    title: "School Holiday Music Program Cockburn | Good Noise Project",
     description:
-      "Three days writing an original song as a band, then recording it track by track. Cockburn Youth Centre, 11–13 Jan 2027. Ages 13–17, max 12, $260.",
+      "A three-day school holiday music program in Cockburn, 11–13 Jan 2027. Ages 13–17 write an original song, then record it. Some playing experience needed.",
   },
   subscribeSource: "program-summer-2026-27-cockburn",
 

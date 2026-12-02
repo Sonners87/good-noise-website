@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom"
 import logo from "../assets/logo/good-noise-logo.png"
 import SubscribeForm from "./SubscribeForm"
+import { imageSize } from "../lib/imageSize"
 import InstagramIcon from "./icons/InstagramIcon"
 
 export default function Footer() {
@@ -95,7 +96,14 @@ export default function Footer() {
       </div>
 
       <div className="mx-auto max-w-[1400px] px-5 pb-8 pt-10 md:px-10">
-        <img src={logo} alt="Good Noise Project" className="h-16 w-auto md:h-20" />
+        <img
+          src={logo}
+          alt="Good Noise Project"
+          {...imageSize(logo)}
+          loading="lazy"
+          decoding="async"
+          className="h-16 w-auto md:h-20"
+        />
       </div>
     </footer>
   )

@@ -4,7 +4,7 @@
 // URL — the current program is shown as a swappable card in "What's Coming
 // Up" (src/data/upcomingProgram.ts), not baked into the page copy, so this
 // page survives past the current program's dates without a rewrite.
-import { useEffect, type ReactNode } from "react"
+import type { ReactNode } from "react"
 import { Link } from "react-router-dom"
 import Header from "../components/Header"
 import Footer from "../components/Footer"
@@ -12,16 +12,17 @@ import PhotoImage from "../components/PhotoImage"
 import ProgramCard from "../components/ProgramCard"
 import PillButton from "../components/PillButton"
 import { linkifyEmail } from "../lib/linkifyEmail"
-import { setLandingPageMeta, SITE_URL } from "../lib/pageMeta"
+import { usePageSeo } from "../lib/seo/usePageSeo"
+import { faqPageSchema, organizationRef } from "../lib/seo/schema"
+import { SITE_URL, absoluteUrl } from "../lib/seo/site"
 import { upcomingProgram } from "../data/upcomingProgram"
 import { workshopCardPhotos } from "../content/workshopCardPhotos"
 import { pillarPhotos } from "../content/pillarPhotos"
 import facilitatorPhoto from "../assets/images/facilitator-dave.webp"
-import logoAsset from "../assets/logo/good-noise-logo.png"
 
-const PAGE_TITLE = "School Holiday Music Camp Perth | Ages 13–17 | Good Noise"
+const PAGE_TITLE = "School Holiday Music Camp Perth | Good Noise Project"
 const PAGE_DESCRIPTION =
-  "School holiday music camps in Perth for ages 13–17. Write and jam an original song with a small group. Next: summer holidays 2026–27 — register your interest."
+  "Our school holiday music camp in Perth is for ages 13–17. A small group writes an original song and jams it out as a band. Some playing experience needed."
 const CANONICAL_PATH = "/school-holiday-music-camp-perth"
 const summerJamPhoto = workshopCardPhotos["summer-holidays-2026-27"]
 
@@ -140,25 +141,6 @@ function renderFaqAnswer(item: (typeof faqs)[number]) {
   return parts
 }
 
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": `${SITE_URL}/#organization`,
-  name: "Good Noise Project",
-  url: SITE_URL,
-  email: "dave@goodnoiseproject.com.au",
-  telephone: "+61413626240",
-  logo: `${SITE_URL}${logoAsset}`,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Perth",
-    addressRegion: "WA",
-    addressCountry: "AU",
-  },
-  areaServed: { "@type": "City", name: "Perth" },
-  founder: { "@type": "Person", name: "Dave Sonntag" },
-}
-
 // Only emitted once the next program has confirmed dates and a venue —
 // Google's Event markup requires a real startDate and location.
 const event = upcomingProgram.event
@@ -174,7 +156,7 @@ const eventJsonLd = event && {
   typicalAgeRange: upcomingProgram.ages,
   isAccessibleForFree: false,
   inLanguage: "en-AU",
-  url: `${SITE_URL}${CANONICAL_PATH}`,
+  url: absoluteUrl(CANONICAL_PATH),
   image: [`${SITE_URL}/og-image.png`],
   location: {
     "@type": "Place",
@@ -184,7 +166,7 @@ const eventJsonLd = event && {
       ...event.venueAddress,
     },
   },
-  organizer: { "@id": `${SITE_URL}/#organization` },
+  organizer: organizationRef(),
   offers: {
     "@type": "Offer",
     price: String(upcomingProgram.price ?? ""),
@@ -200,25 +182,16 @@ const eventJsonLd = event && {
   },
 }
 
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((item) => ({
-    "@type": "Question",
-    name: item.q,
-    acceptedAnswer: { "@type": "Answer", text: item.a },
-  })),
-}
+const faqJsonLd = faqPageSchema(faqs)
 
 export default function SchoolHolidayMusicCamp() {
-  useEffect(() => {
-    setLandingPageMeta(PAGE_TITLE, PAGE_DESCRIPTION, {
-      canonicalPath: CANONICAL_PATH,
-      structuredData: eventJsonLd
-        ? [organizationJsonLd, eventJsonLd, faqJsonLd]
-        : [organizationJsonLd, faqJsonLd],
-    })
-  }, [])
+  usePageSeo({
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    path: CANONICAL_PATH,
+    // Organization comes from the sitewide SiteSchema.
+    schema: eventJsonLd ? [eventJsonLd, faqJsonLd] : [faqJsonLd],
+  })
 
   return (
     <>
@@ -260,6 +233,7 @@ export default function SchoolHolidayMusicCamp() {
               aspect="aspect-[4/5]"
               className="border-2 border-ink"
               objectPosition={summerJamPhoto.objectPosition}
+              priority
             />
           </div>
         </div>

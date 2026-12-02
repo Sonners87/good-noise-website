@@ -1,20 +1,25 @@
 // Hub for the summer 2026–27 holiday programs. Its only job is to send the
 // visitor to one of the two program pages. Replaces the old
 // /workshops/christmas-holidays-jam-program (301 in public/_redirects).
-import { useEffect } from "react"
 import { Link } from "react-router-dom"
 import Header from "../components/Header"
 import Footer from "../components/Footer"
 import PhotoImage from "../components/PhotoImage"
 import SubscribeForm from "../components/SubscribeForm"
 import { linkifyEmail } from "../lib/linkifyEmail"
-import { setCanonical, setPageMeta } from "../lib/pageMeta"
+import { usePageSeo } from "../lib/seo/usePageSeo"
+import { breadcrumbSchema, faqPageSchema, itemListSchema } from "../lib/seo/schema"
+import { SUMMER_HUB_CRUMBS } from "../lib/seo/programSeo"
+import { northPerth, cockburn } from "../content/programs"
+import { workshopCardPhotos } from "../content/workshopCardPhotos"
+import { imageSize } from "../lib/imageSize"
 import facilitatorPhoto from "../assets/images/dave-bio.webp"
 
 const HUB_PATH = "/workshops/summer-holidays-2026-27"
-const PAGE_TITLE = "Summer Holidays Music Program Perth 2026–27 | Good Noise Project"
+const PAGE_TITLE = "Summer School Holiday Music Program Perth | Good Noise"
 const PAGE_DESCRIPTION =
-  "Start a band these summer holidays. Two teen songwriting and jam programs in Perth — North Perth in December, Cockburn in January. Ages 13–17, max 12."
+  "Our summer school holiday music program in Perth runs in North Perth in December and Cockburn in January. Ages 13–17, some playing experience needed."
+const ogPhoto = workshopCardPhotos["summer-holidays-2026-27"]
 
 const programs = [
   {
@@ -65,10 +70,21 @@ const faqs = [
 ]
 
 export default function SummerHolidaysHub() {
-  useEffect(() => {
-    setPageMeta(PAGE_TITLE, PAGE_DESCRIPTION)
-    setCanonical(HUB_PATH)
-  }, [])
+  usePageSeo({
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    path: HUB_PATH,
+    image: { url: ogPhoto.src, ...imageSize(ogPhoto.src), alt: ogPhoto.alt },
+    schema: [
+      itemListSchema(
+        "Summer Holidays 2026–27 Music Programs",
+        [northPerth, cockburn].map((p) => ({ name: p.name, path: p.path })),
+      ),
+      // Same `faqs` array rendered in the FAQ section below.
+      faqPageSchema(faqs),
+      breadcrumbSchema(SUMMER_HUB_CRUMBS),
+    ],
+  })
 
   return (
     <div>

@@ -4,6 +4,9 @@ import PhotoImage from "./PhotoImage"
 import { pillBaseStyles, pillSizeStyles, pillVariantStyles } from "./PillButton"
 
 type CardBody = {
+  /** Heading level for the card title — 2 when the cards sit directly under
+      the page's h1 (Workshops page), 3 under a section h2 (default). */
+  headingLevel?: 2 | 3
   title: string
   blurb: string
   whoFor: string
@@ -28,10 +31,11 @@ type ComingSoonWorkshopCardProps = CardBody & {
 
 type WorkshopCardProps = LiveWorkshopCardProps | ComingSoonWorkshopCardProps
 
-function Title({ title }: { title: string }) {
+function Title({ title, level = 3 }: { title: string; level?: 2 | 3 }) {
+  const Heading = level === 2 ? "h2" : "h3"
   return (
     <div className="px-6 pb-4 pt-6">
-      <h3 className="font-display text-2xl leading-[1.05] text-ink md:text-3xl">{title}</h3>
+      <Heading className="font-display text-2xl leading-[1.05] text-ink md:text-3xl">{title}</Heading>
     </div>
   )
 }
@@ -57,7 +61,7 @@ export default function WorkshopCard(props: WorkshopCardProps) {
         to={props.href}
         className={`group block overflow-hidden border-2 border-ink bg-cream transition hover:border-terracotta ${props.className ?? ""}`}
       >
-        <Title title={props.title} />
+        <Title title={props.title} level={props.headingLevel} />
 
         <PhotoImage
           src={props.photoSrc}
@@ -83,7 +87,7 @@ export default function WorkshopCard(props: WorkshopCardProps) {
   return (
     <div className="overflow-hidden border-2 border-ink bg-cream">
       <div className="opacity-60">
-        <Title title={props.title} />
+        <Title title={props.title} level={props.headingLevel} />
       </div>
 
       <div className="relative opacity-60">

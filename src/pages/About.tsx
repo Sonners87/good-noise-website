@@ -1,4 +1,3 @@
-import { useEffect } from "react"
 import Header from "../components/Header"
 import Footer from "../components/Footer"
 import Eyebrow from "../components/Eyebrow"
@@ -7,6 +6,7 @@ import PhotoImage from "../components/PhotoImage"
 import FacilitatorContact from "../components/FacilitatorContact"
 import StayInLoop from "../components/StayInLoop"
 import facilitatorPhoto from "../assets/images/dave-bio.webp"
+import { usePageSeo } from "../lib/seo/usePageSeo"
 
 const bioParagraphs = [
   "Music has been Dave Sonntag's saviour, his mate, his megaphone and his silo — a way to express, a way to vent, and above all, a way to connect. For thirty years as a drummer and twenty as a self-taught guitarist, vocalist and singer-songwriter, it's carried him as much as he's carried it: onto Triple J, onto the drum stool in front of thousands, and into a life built around creativity, connection and belonging. It introduced him to lifelong mates. It even introduced him to his wife.",
@@ -19,9 +19,12 @@ const credentialsLine =
   "Dave holds a current Working With Children Check and SafeTALK (suicide alertness) certification."
 
 export default function About() {
-  useEffect(() => {
-    document.title = "About Dave — Good Noise Project"
-  }, [])
+  usePageSeo({
+    title: "About Dave Sonntag, Youth Music Mentor | Good Noise Project",
+    description:
+      "Meet Dave Sonntag, the drummer and singer-songwriter who started Good Noise Project, a community music program for young people in Perth, WA.",
+    path: "/about",
+  })
 
   return (
     <>
@@ -45,6 +48,7 @@ export default function About() {
             alt="Dave Sonntag smiling and gesturing as he talks to a group in a jam room, wearing a black Good Noise T-shirt"
             aspect="aspect-[4/5]"
             objectPosition="center 25%"
+            priority
           />
 
           <div>

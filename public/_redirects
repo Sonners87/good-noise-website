@@ -1,8 +1,22 @@
+# Netlify only applies these when no real file matches the URL, and it 301s
+# /path to /path/ (trailing slash) before reaching them — so redirect targets
+# use the trailing-slash form to avoid a second hop.
+
 # In-school program is in draft (SHOW_FOR_SCHOOLS_PAGE). Temporary redirects to
 # the after-school page. When the page returns, restore the 301 below and drop
 # the /for-schools line:
-#   /workshops/in-school-songwriting   /for-schools   301
-/for-schools   /after-school-programs   302
-/workshops/in-school-songwriting   /after-school-programs   302
-/workshops/christmas-holidays-jam-program   /workshops/summer-holidays-2026-27   301
-/*    /index.html   200
+#   /workshops/in-school-songwriting   /for-schools/   301
+/for-schools   /after-school-programs/   302
+/workshops/in-school-songwriting   /after-school-programs/   302
+/workshops/christmas-holidays-jam-program   /workshops/summer-holidays-2026-27/   301
+
+# Client-rendered routes with no prerendered file: serve the untouched app
+# shell (scripts/prerender.mjs writes dist/app-shell.html).
+/workshops/summer-holidays-2026-27/:program/book   /app-shell.html   200
+/workshops/summer-holidays-2026-27/:program/confirmed   /app-shell.html   200
+/admin/*   /app-shell.html   200
+
+# Everything else without a file is a real 404 (not a 200 soft 404).
+# A newly added route must be prerendered (ROUTES in scripts/prerender.mjs) or
+# listed above, or it will 404.
+/*   /404.html   404

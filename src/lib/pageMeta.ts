@@ -1,4 +1,8 @@
-export const SITE_URL = "https://goodnoiseproject.com.au"
+// Older helpers, still used by the /after-school-programs pages. New pages use
+// usePageSeo (src/lib/seo/usePageSeo.ts), which also handles robots, og:locale
+// and the trailing-slash canonical.
+import { SITE_URL } from "./seo/site"
+export { SITE_URL }
 
 function setMetaByName(name: string, content: string) {
   let meta = document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`)

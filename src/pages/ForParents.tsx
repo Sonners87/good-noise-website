@@ -1,4 +1,3 @@
-import { useEffect } from "react"
 import { Link } from "react-router-dom"
 import { SHOW_SPRING_2026_PROGRAM } from "../content/featureFlags"
 import Header from "../components/Header"
@@ -7,6 +6,7 @@ import PhotoImage from "../components/PhotoImage"
 import WhyWeExist from "../components/WhyWeExist"
 import laughingGirlPhoto from "../assets/images/laughing-girl.webp"
 import facilitatorPhoto from "../assets/images/facilitator-dave-red-jumper.webp"
+import { usePageSeo } from "../lib/seo/usePageSeo"
 
 const trustPoints = [
   {
@@ -32,9 +32,12 @@ const trustPoints = [
 // (it's shared sitewide and styled for a dark background); the page's own
 // content starts paper-dominant immediately below it.
 export default function ForParents() {
-  useEffect(() => {
-    document.title = "For Parents — Good Noise Project"
-  }, [])
+  usePageSeo({
+    title: "Music Programs for Teens in Perth: Parent Info | Good Noise",
+    description:
+      "Thinking about music programs for teens in Perth? Here's what happens in the room, who runs it, how we keep young people safe, and how to reach us.",
+    path: "/for-parents",
+  })
 
   return (
     <>
@@ -50,7 +53,7 @@ export default function ForParents() {
         <div className="mx-auto max-w-[1400px] px-5 pt-12 pb-14 md:px-10 md:pt-16 md:pb-20">
           <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-12 md:items-start">
             <div className="md:pt-10 lg:pt-14">
-              <span className="gn-eyebrow text-ink">For parents</span>
+              <h1 className="gn-eyebrow text-ink">For parents</h1>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-ink/80 md:text-lg">
                 Good Noise Project runs small, facilitated music workshops
                 for young people in Perth
@@ -73,10 +76,11 @@ export default function ForParents() {
 
             <PhotoImage
               src={laughingGirlPhoto}
-              alt="A young musician laughing"
+              alt="A young woman laughing with one hand on her head"
               aspect="aspect-[4/5]"
               className="border-2 border-ink"
               objectPosition="center 30%"
+              priority
             />
           </div>
         </div>

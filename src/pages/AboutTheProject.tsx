@@ -1,18 +1,17 @@
-import { useEffect } from "react"
 import { Link } from "react-router-dom"
 import Header from "../components/Header"
 import Footer from "../components/Footer"
 import PillButton from "../components/PillButton"
 import PhotoImage from "../components/PhotoImage"
 import FacilitatorContact from "../components/FacilitatorContact"
-import { setLandingPageMeta } from "../lib/pageMeta"
+import { usePageSeo } from "../lib/seo/usePageSeo"
 import headphonesPhoto from "../assets/images/why-we-exist-headphones.webp"
 import jamPhoto from "../assets/images/after-school-eight-week.webp"
 import davePhoto from "../assets/images/after-school-meet-dave.webp"
 
-const PAGE_TITLE = "About the Project | Good Noise Project"
+const PAGE_TITLE = "Community Music Program for Young People, Perth | Good Noise"
 const PAGE_DESCRIPTION =
-  "Good Noise Project was created to tackle youth isolation by putting young musicians together and using music to help them connect, play and get things wrong."
+  "Good Noise Project is a community music program for young people in Perth, run by Dave Sonntag. Small groups write an original song together, with no judgement."
 
 const sectionInner = "mx-auto max-w-[1400px] px-5 py-16 md:px-10 md:py-24"
 const h2Class = "font-display text-3xl leading-[1.02] sm:text-4xl md:text-5xl"
@@ -46,9 +45,7 @@ const safetyPoints = [
 ]
 
 export default function AboutTheProject() {
-  useEffect(() => {
-    setLandingPageMeta(PAGE_TITLE, PAGE_DESCRIPTION, { canonicalPath: "/about-the-project" })
-  }, [])
+  usePageSeo({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: "/about-the-project" })
 
   return (
     <>

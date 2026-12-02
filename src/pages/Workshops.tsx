@@ -1,4 +1,3 @@
-import { useEffect } from "react"
 import { Link } from "react-router-dom"
 import PageHero from "../components/PageHero"
 import Footer from "../components/Footer"
@@ -6,11 +5,15 @@ import WorkshopCard from "../components/WorkshopCard"
 import { workshops, upcomingWorkshopSlugs, workshopWhoFor } from "../content/workshops"
 import { workshopCardPhotos } from "../content/workshopCardPhotos"
 import { SHOW_OCT_2026_CAMP, SHOW_SPRING_2026_PROGRAM } from "../content/featureFlags"
+import { usePageSeo } from "../lib/seo/usePageSeo"
 
 export default function Workshops() {
-  useEffect(() => {
-    document.title = "Workshops — Good Noise Project"
-  }, [])
+  usePageSeo({
+    title: "Music Workshops for Teens in Perth | Good Noise Project",
+    description:
+      "Music workshops for teens in Perth. Our summer holiday jam programs for ages 13–17 run in North Perth in December 2026 and Cockburn in January 2027.",
+    path: "/workshops",
+  })
 
   // Same list the homepage's "What's coming up" section renders, so the two
   // can't fall out of step. A slug gated off by a feature flag drops out of
@@ -59,6 +62,7 @@ export default function Workshops() {
               <WorkshopCard
                 key={workshop.slug}
                 status="live"
+                headingLevel={2}
                 href={`/workshops/${workshop.slug}`}
                 title={workshop.title}
                 blurb={workshop.teaser}
@@ -72,6 +76,7 @@ export default function Workshops() {
             {songwritingOct && (
               <WorkshopCard
                 status="live"
+                headingLevel={2}
                 href={`/workshops/${songwritingOct.slug}`}
                 title={songwritingOct.title}
                 blurb={songwritingOct.teaser}

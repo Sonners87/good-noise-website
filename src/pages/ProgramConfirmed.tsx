@@ -12,6 +12,7 @@ import { ProgramPhoto } from "../components/ProgramMedia"
 import { programs } from "../content/programs"
 import { trackMetaEvent } from "../lib/metaPixel"
 import { markCheckoutStarted } from "../lib/bookingIntent"
+import { usePageSeo } from "../lib/seo/usePageSeo"
 
 export default function ProgramConfirmed() {
   const { program: programSlug } = useParams<{ program: string }>()
@@ -19,11 +20,6 @@ export default function ProgramConfirmed() {
 
   useEffect(() => {
     if (!p) return
-    document.title = "You're In — Good Noise Project"
-    const robots = document.createElement("meta")
-    robots.name = "robots"
-    robots.content = "noindex"
-    document.head.appendChild(robots)
     markCheckoutStarted()
     const params = new URLSearchParams(window.location.search)
     const sessionId = params.get("session_id") ?? undefined
@@ -32,8 +28,14 @@ export default function ProgramConfirmed() {
     if (params.get("test") !== "1") {
       trackMetaEvent("Purchase", { value: p.priceDollars, currency: "AUD" }, sessionId)
     }
-    return () => robots.remove()
   }, [p])
+
+  usePageSeo({
+    title: p ? "You're In! | Good Noise Project" : "Page Not Found | Good Noise Project",
+    description: p?.meta.description ?? "",
+    path: p?.confirmedPath,
+    noindex: true,
+  })
 
   if (!p) return <NotFound />
 

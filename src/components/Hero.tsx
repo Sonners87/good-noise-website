@@ -57,6 +57,7 @@ export default function Hero() {
               className="h-full"
               objectPosition="50% 30%"
               tint
+              priority
             />
             </div>
           </div>

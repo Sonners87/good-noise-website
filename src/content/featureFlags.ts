@@ -22,6 +22,10 @@ export const SHOW_SPRING_2026_PROGRAM = false
 // While false, /for-schools redirects to /after-school-programs, the page is
 // out of the sitemap and prerender list, and nothing links to it. Flip to
 // `true` to bring the route back, then also: restore the `/for-schools` entry
-// in public/sitemap.xml and scripts/prerender.mjs, and revert the two
-// redirects in public/_redirects.
+// in scripts/prerender.mjs (which also generates the sitemap), and revert the
+// two redirects in public/_redirects.
+//
+// For any flag: a route that comes back must be added to ROUTES in
+// scripts/prerender.mjs (or to public/_redirects if it's client-only), or
+// Netlify will serve it as a 404.
 export const SHOW_FOR_SCHOOLS_PAGE = false

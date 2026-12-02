@@ -1,7 +1,7 @@
-import { useEffect } from "react"
 import PageHero from "../components/PageHero"
 import Footer from "../components/Footer"
 import SubscribeForm from "../components/SubscribeForm"
+import { usePageSeo } from "../lib/seo/usePageSeo"
 
 const benefits = [
   "First to know when new workshops open — before we announce them publicly",
@@ -11,9 +11,12 @@ const benefits = [
 ]
 
 export default function StayInTouch() {
-  useEffect(() => {
-    document.title = "Stay in Touch — Good Noise Project"
-  }, [])
+  usePageSeo({
+    title: "Stay in Touch: Join the Mailing List | Good Noise Project",
+    description:
+      "Join the Good Noise Project mailing list to hear about new music workshops for young people in Perth first, with priority access. No spam, unsubscribe anytime.",
+    path: "/stay-in-touch",
+  })
 
   return (
     <>

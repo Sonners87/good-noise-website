@@ -3,3 +3,14 @@
 # browsers; this covers the rest).
 /audio/then-and-now.mp3
   Content-Disposition: attachment; filename="Then and Now.mp3"
+
+# Booking, confirmation and admin pages stay out of search. The pages also set
+# <meta name="robots" content="noindex">, but only once JavaScript runs.
+/workshops/summer-holidays-2026-27/*/book
+  X-Robots-Tag: noindex
+/workshops/summer-holidays-2026-27/*/confirmed
+  X-Robots-Tag: noindex
+/admin/*
+  X-Robots-Tag: noindex
+/app-shell.html
+  X-Robots-Tag: noindex
