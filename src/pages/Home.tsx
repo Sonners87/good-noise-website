@@ -4,6 +4,7 @@ import IntroSection from "../components/IntroSection"
 import UpcomingWorkshop from "../components/UpcomingWorkshop"
 import Programs from "../components/Programs"
 import SafetyFirst from "../components/SafetyFirst"
+import ActBelongCommitPartnership from "../components/ActBelongCommitPartnership"
 import Facilitator from "../components/Facilitator"
 import GetInvolvedForm from "../components/GetInvolvedForm"
 import StayInLoop from "../components/StayInLoop"
@@ -31,6 +32,7 @@ export default function Home() {
       <UpcomingWorkshop />
       <Programs />
       <SafetyFirst />
+      <ActBelongCommitPartnership />
       <Facilitator />
       <GetInvolvedForm />
       <StayInLoop source="stay-in-loop-block" />

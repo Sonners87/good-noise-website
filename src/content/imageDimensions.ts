@@ -39,6 +39,8 @@ export const imageDimensions: Record<string, { width: number; height: number }> 
   "good-noise-logo-orange.png": { width: 1200, height: 963 },
   "good-noise-logo-white.png": { width: 1200, height: 963 },
   "good-noise-logo.png": { width: 1200, height: 963 },
+  "act-belong-commit-black.png": { width: 480, height: 508 },
+  "act-belong-commit-white.png": { width: 384, height: 406 },
   "cockburn-confirmed.webp": { width: 1400, height: 945 },
   "cockburn-day-3.webp": { width: 1800, height: 1200 },
   "north-perth-confirmed.webp": { width: 1400, height: 945 },

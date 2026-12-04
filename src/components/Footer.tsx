@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom"
 import logo from "../assets/logo/good-noise-logo.png"
+import actBelongCommitLogo from "../assets/logo/partners/act-belong-commit-white.png"
 import SubscribeForm from "./SubscribeForm"
 import { imageSize } from "../lib/imageSize"
 import InstagramIcon from "./icons/InstagramIcon"
@@ -95,7 +96,7 @@ export default function Footer() {
         />
       </div>
 
-      <div className="mx-auto max-w-[1400px] px-5 pb-8 pt-10 md:px-10">
+      <div className="mx-auto flex max-w-[1400px] items-end justify-between gap-10 px-5 pb-8 pt-10 md:px-10">
         <img
           src={logo}
           alt="Good Noise Project"
@@ -104,6 +105,27 @@ export default function Footer() {
           decoding="async"
           className="h-16 w-auto md:h-20"
         />
+        {/* Act Belong Commit® partner logo. Per their brand style guide:
+            reversed (white) version on dark backgrounds, never recoloured or
+            distorted, min. 22mm wide (~84px), clear space ≈ one circle radius. */}
+        <a
+          href="https://actbelongcommit.org.au"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex flex-col items-end gap-3"
+        >
+          <span className="font-mono text-[11px] tracking-wide text-cream/60">
+            Proud partner of
+          </span>
+          <img
+            src={actBelongCommitLogo}
+            alt="Act Belong Commit®"
+            {...imageSize(actBelongCommitLogo)}
+            loading="lazy"
+            decoding="async"
+            className="h-auto w-[88px]"
+          />
+        </a>
       </div>
     </footer>
   )
