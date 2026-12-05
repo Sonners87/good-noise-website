@@ -17,7 +17,11 @@ export default function UpcomingWorkshop() {
   if (upcoming.length === 0) return null
 
   return (
-    <section id="workshops" className="bg-[var(--gn-acid)]">
+    <section id="whats-coming-up" className="bg-[var(--gn-acid)]">
+      {/* Shareable anchor is /#whats-coming-up. The old /#workshops id stays
+          on this empty marker so existing links (About page, anything shared
+          before) still land here. */}
+      <span id="workshops" aria-hidden="true" />
       <div className="mx-auto max-w-[1400px] px-5 py-16 md:px-10 md:py-24">
         <Eyebrow tone="onLight" className="mb-8 self-start">
           What's coming up
