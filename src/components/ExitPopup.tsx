@@ -61,7 +61,9 @@ export default function ExitPopup({ storageKey, headingId, className = "", child
 
     const handleMouseOut = (event: MouseEvent) => {
       if (event.relatedTarget) return
-      if (event.clientY > 0) return
+      // A fast flick toward the tabs can report its last position a few
+      // pixels inside the viewport, so allow a small band at the top.
+      if (event.clientY > 10) return
       open()
     }
 

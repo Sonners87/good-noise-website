@@ -341,7 +341,7 @@ h2.font-display {
 
 @media (prefers-reduced-motion: no-preference) {
   .gn-ticker-track {
-    animation: gn-ticker-scroll 40s linear infinite;
+    animation: gn-ticker-scroll 60s linear infinite;
   }
   .gn-ticker-link:hover .gn-ticker-track,
   .gn-ticker-link:focus-visible .gn-ticker-track {
