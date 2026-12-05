@@ -87,7 +87,7 @@ export default function About() {
             <p className="text-base text-ink/80 md:text-lg">
               Curious what a Good Noise Project workshop looks like?
             </p>
-            <PillButton href="/#whats-coming-up" variant="onLight" size="sm">
+            <PillButton href="/#workshops" variant="onLight" size="sm">
               See workshops
             </PillButton>
           </div>
