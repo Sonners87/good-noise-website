@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom"
 import ScrollToTop from "./components/ScrollToTop"
 import SiteSchema from "./components/SiteSchema"
+import SummerJamExitPopup from "./components/SummerJamExitPopup"
 import Home from "./pages/Home"
 import Workshops from "./pages/Workshops"
 import WorkshopDetail from "./pages/WorkshopDetail"
@@ -99,6 +100,8 @@ function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
+      {/* Hides itself on the summer hub, program pages and admin. */}
+      <SummerJamExitPopup />
     </BrowserRouter>
   )
 }

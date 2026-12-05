@@ -85,7 +85,7 @@ export default function Header({ tone = "onDark" }: { tone?: HeaderTone } = {}) 
   const ctaLabel = upcoming.soldOut
     ? "Join Mailing List"
     : upcoming.slug === "summer-holidays-2026-27"
-      ? "See Programs"
+      ? "See Upcoming Programs"
       : upcoming.registerInterest
       ? "Register Interest"
       : "Book Now"

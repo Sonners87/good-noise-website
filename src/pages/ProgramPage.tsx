@@ -12,6 +12,7 @@ import { testimonials } from "../content/afterSchool"
 import Placeholder from "../components/afterschool/Placeholder"
 import { ProgramImage, ProgramVideo } from "../components/ProgramMedia"
 import NotFound from "./NotFound"
+import ProgramCrossSellPopup from "../components/ProgramCrossSellPopup"
 import { programs, HUB_PATH, type ProgramConfig } from "../content/programs"
 import { linkifyEmail } from "../lib/linkifyEmail"
 import { usePageSeo } from "../lib/seo/usePageSeo"
@@ -55,8 +56,11 @@ function Program({ p }: { p: ProgramConfig }) {
   ]
 
   const blue = p.theme === "blue"
+  // Comes down by itself once the program starts.
+  const showStamp = p.nearlySoldOut && Date.parse(p.startISO) > Date.now()
 
   return (
+    <>
     <div className={blue ? "gn-theme-blue" : undefined}>
       {/* Hero */}
       <section className="bg-[var(--gn-acid)]">
@@ -91,14 +95,27 @@ function Program({ p }: { p: ProgramConfig }) {
             </div>
 
             <div>
-              <WorkshopInfoCard
-                rows={infoRows}
-                title={`Summer Holidays Jam Program (${p.place})`}
-                titleClassName="font-display text-3xl uppercase leading-[1.02] text-[var(--gn-acid)] sm:text-4xl"
-                titleBarClassName={blue ? "bg-ink" : ""}
-                className="gn-card !p-0"
-                size="large"
-              />
+              {/* The card clips its overflow, so the stamp sits on a wrapper. */}
+              <div className={`relative ${showStamp ? "mt-6 md:mt-0" : ""}`}>
+                <WorkshopInfoCard
+                  rows={infoRows}
+                  title={`Summer Holidays Jam Program (${p.place})`}
+                  titleClassName="font-display text-3xl uppercase leading-[1.02] text-[var(--gn-acid)] sm:text-4xl"
+                  titleBarClassName={`${blue ? "bg-ink" : ""} ${showStamp ? "!pt-10 sm:!pt-12" : ""}`}
+                  className="gn-card !p-0"
+                  size="large"
+                />
+                {showStamp && (
+                  <div className="absolute -top-9 -right-1 flex rotate-[4deg] flex-col items-center gap-0.5 border-[3px] border-[var(--gn-paper)] bg-ink px-3 py-2 text-[var(--gn-paper)] sm:-top-11 sm:-right-4 sm:px-4 sm:py-2.5">
+                    <span className="font-display text-xl leading-none text-[var(--gn-acid)] uppercase sm:text-[1.9rem]">
+                      Nearly sold out
+                    </span>
+                    <span className="font-[family-name:var(--gn-font-util)] text-[10px] font-bold tracking-[0.1em] uppercase sm:text-xs">
+                      Only a few spots left
+                    </span>
+                  </div>
+                )}
+              </div>
               <p className="mt-5 text-center text-sm leading-relaxed text-ink/80 md:text-left">
                 {linkifyEmail(p.costNote)}
               </p>
@@ -442,5 +459,9 @@ function Program({ p }: { p: ProgramConfig }) {
 
       <Footer />
     </div>
+    {/* Outside the theme wrapper: the popup takes the accent of the program
+        it offers, not this page's. */}
+    <ProgramCrossSellPopup current={p} />
+    </>
   )
 }

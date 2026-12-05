@@ -323,3 +323,28 @@ h2.font-display {
 .gn-popup-panel:focus-visible {
   outline: none;
 }
+
+/*
+  Homepage summer ticker (SummerTicker). The track holds two identical
+  halves and slides by one half, so the loop is seamless. Opt-in motion,
+  same as the popup entrance: reduced-motion visitors get a still strip.
+  Pauses while hovered or keyboard-focused so it can be read.
+*/
+@keyframes gn-ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gn-ticker-track {
+    animation: gn-ticker-scroll 40s linear infinite;
+  }
+  .gn-ticker-link:hover .gn-ticker-track,
+  .gn-ticker-link:focus-visible .gn-ticker-track {
+    animation-play-state: paused;
+  }
+}

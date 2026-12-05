@@ -64,6 +64,12 @@ export type ProgramConfig = {
   days: number
   daysWord: string
   dates: string
+  /** Compact dates for tight spaces (exit popups, the homepage ticker), e.g. "21–22 Dec". */
+  shortDates: string
+  /** Shows a NEARLY SOLD OUT label everywhere this program is promoted
+      (sitewide exit popup, the other program's popup, the homepage ticker).
+      Flip back to false (or set soldOut handling) as spots change. */
+  nearlySoldOut: boolean
   time: string
   venueName: string
   venueLine: string
@@ -178,6 +184,8 @@ export const northPerth: ProgramConfig = {
   days: 2,
   daysWord: "two days",
   dates: "Mon 21 – Tue 22 Dec 2026",
+  shortDates: "21–22 Dec",
+  nearlySoldOut: true,
   time: "9:30am – 2:30pm each day",
   venueName: "Player 1 Music School",
   venueLine: "Player 1 Music School\n5 Woodville Lane, North Perth WA 6006",
@@ -336,6 +344,8 @@ export const cockburn: ProgramConfig = {
   days: 3,
   daysWord: "three days",
   dates: "Mon 11 – Wed 13 Jan 2027",
+  shortDates: "11–13 Jan",
+  nearlySoldOut: false,
   time: "9:30am – 2:30pm each day",
   venueName: "Cockburn Youth Centre",
   venueLine: "Cockburn Youth Centre\n25 Wentworth Parade, Success WA 6164",

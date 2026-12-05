@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom"
 import PhotoImage from "./PhotoImage"
 import Header from "./Header"
+import SummerTicker from "./SummerTicker"
 import heroPhoto from "../assets/images/hero-singers-mics.webp"
 
 export default function Hero() {
@@ -9,6 +10,7 @@ export default function Hero() {
       id="home"
       className="relative flex min-h-screen flex-col overflow-hidden bg-brand"
     >
+      <SummerTicker />
       <Header />
 
       <div className="grid w-full flex-1 grid-cols-1 md:grid-cols-2">
