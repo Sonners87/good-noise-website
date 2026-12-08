@@ -32,7 +32,11 @@ export function programEventSchema(p: ProgramConfig) {
     endDate: p.endISO,
     dailyTimes: p.dailyTimes,
     venue: { name: p.venueName, address: p.venueAddress },
-    offer: { price: p.priceDollars, url: p.bookPath },
+    offer: {
+      price: p.priceDollars,
+      url: p.soldOut ? p.path : p.bookPath,
+      availability: p.soldOut ? "SoldOut" : undefined,
+    },
     typicalAgeRange: "13-17",
     images: image ? [image.url] : undefined,
   })
