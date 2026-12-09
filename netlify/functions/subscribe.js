@@ -1,6 +1,6 @@
 export default async (req) => {
   try {
-    const { email, name, lastName } = await req.json();
+    const { email, name } = await req.json();
 
     if (!email) {
       return new Response(JSON.stringify({ error: "Email required" }), { status: 400 });
@@ -16,10 +16,7 @@ export default async (req) => {
         },
         body: JSON.stringify({
           email,
-          attributes: {
-            ...(name && { FIRSTNAME: name }),
-            ...(lastName && { LASTNAME: lastName }),
-          },
+          attributes: name ? { FIRSTNAME: name } : {},
           listIds: [7],
           updateEnabled: true,
         }),

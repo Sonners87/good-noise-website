@@ -45,7 +45,7 @@ export const upcomingProgram: UpcomingProgram = {
   priceLabel: "two programs · North Perth & Cockburn",
   scholarshipNote: "Cost a barrier? Get in touch for a chat — dave@goodnoiseproject.com.au",
   rows: [
-    { label: "North Perth", value: "Mon 21 – Tue 22 Dec 2026 · Sold out" },
+    { label: "North Perth", value: "Mon 21 – Tue 22 Dec 2026" },
     { label: "Cockburn", value: "Mon 11 – Wed 13 Jan 2027" },
     { label: "Time", value: "9:30am – 2:30pm" },
     { label: "Who", value: "Ages 13–17" },

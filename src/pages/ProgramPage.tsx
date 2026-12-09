@@ -7,7 +7,6 @@ import PhotoImage from "../components/PhotoImage"
 import WorkshopInfoCard from "../components/WorkshopInfoCard"
 import FacilitatorContact from "../components/FacilitatorContact"
 import SubscribeForm from "../components/SubscribeForm"
-import WaitlistForm from "../components/WaitlistForm"
 import TestimonialCarousel from "../components/afterschool/TestimonialCarousel"
 import { testimonials } from "../content/afterSchool"
 import Placeholder from "../components/afterschool/Placeholder"
@@ -29,46 +28,17 @@ export default function ProgramPage() {
   return <Program p={p} />
 }
 
-// Swaps in for the "after I book" question while a program is full.
-const BOOKED_FAQ_Q = "What happens after I book?"
-const soldOutFaq = {
-  q: "It's full — can I still get in?",
-  a: "Sometimes. Cancellations do happen, and when one does we email the waitlist first. Join it above and you're in the running — and either way you'll hear about the next program before it's announced publicly.",
-}
-
 function Program({ p }: { p: ProgramConfig }) {
-  const soldOut = p.soldOut
-  // Somewhere else to go from a full program: one that can still be booked.
-  const alternative = Object.values(programs).find(
-    (other) => other.slug !== p.slug && !other.soldOut && Date.parse(other.startISO) > Date.now(),
-  )
-  const faqs = soldOut
-    ? p.faqs.map((item) => (item.q === BOOKED_FAQ_Q ? soldOutFaq : item))
-    : p.faqs
-
   usePageSeo({
     title: p.meta.title,
     description: p.meta.description,
     path: p.path,
     image: programOgImage(p),
-    // FAQ text is the same faqs array rendered in the FAQ section below.
-    schema: [programEventSchema(p), faqPageSchema(faqs), programBreadcrumbSchema(p)],
+    // FAQ text is the same p.faqs array rendered in the FAQ section below.
+    schema: [programEventSchema(p), faqPageSchema(p.faqs), programBreadcrumbSchema(p)],
   })
 
-  const alternativeButton = (style: string) =>
-    alternative && (
-      /* The theme class remaps the acid accent to blue. */
-      <Link
-        to={alternative.path}
-        className={`gn-btn-primary text-center ${style} ${
-          alternative.theme === "blue" ? "gn-theme-blue" : ""
-        }`}
-      >
-        See {alternative.place} program &rarr;
-      </Link>
-    )
-
-  const allRows = [
+  const infoRows = [
     { label: "When", value: p.dates },
     { label: "Time", value: p.time },
     { label: "Where", value: <span className="whitespace-pre-line">{p.venueLine}</span> },
@@ -84,11 +54,6 @@ function Program({ p }: { p: ProgramConfig }) {
       ),
     },
   ]
-  // As on the spring program: a price and group size beside a FULL stamp
-  // still read as an offer.
-  const infoRows = soldOut
-    ? allRows.filter((row) => row.label !== "How much" && row.label !== "Group size")
-    : allRows
 
   const blue = p.theme === "blue"
   // Comes down by itself once the program starts.
@@ -110,33 +75,16 @@ function Program({ p }: { p: ProgramConfig }) {
                 <br />
                 {p.headline.after}
               </h1>
-              {soldOut && (
-                <p className="font-display mt-6 inline-block border-2 border-ink bg-ink px-5 py-3 text-2xl uppercase leading-none text-[var(--gn-paper)] sm:text-3xl md:text-4xl">
-                  {soldOut.badge}
-                </p>
-              )}
               <p className="mx-auto mt-5 max-w-md text-base leading-relaxed text-ink/80 md:mx-0 md:text-lg">
                 {p.subline}
               </p>
               <div className="mt-8 flex flex-col items-center gap-3 md:items-start">
-                {soldOut ? (
-                  <>
-                    {alternativeButton("gn-btn-acid-on-ink w-full max-w-sm !py-4 text-sm")}
-                    <a
-                      href="#waitlist"
-                      className="gn-btn-primary gn-btn-on-acid w-full max-w-sm !py-4 text-center text-sm"
-                    >
-                      Join the waitlist &rarr;
-                    </a>
-                  </>
-                ) : (
-                  <Link
-                    to={p.bookPath}
-                    className="gn-btn-primary gn-btn-on-acid !px-12 !py-5 !text-lg"
-                  >
-                    Book now &rarr;
-                  </Link>
-                )}
+                <Link
+                  to={p.bookPath}
+                  className="gn-btn-primary gn-btn-on-acid !px-12 !py-5 !text-lg"
+                >
+                  Book now &rarr;
+                </Link>
                 <Link
                   to={HUB_PATH}
                   className="font-body text-sm font-semibold text-ink underline decoration-2 underline-offset-4 hover:text-[var(--gn-paper)]"
@@ -168,12 +116,10 @@ function Program({ p }: { p: ProgramConfig }) {
                   </div>
                 )}
               </div>
-              {!soldOut && (
-                <p className="mt-5 text-center text-sm leading-relaxed text-ink/80 md:text-left">
-                  {linkifyEmail(p.costNote)}
-                </p>
-              )}
-              <p className={`${soldOut ? "mt-5" : "mt-2"} text-center text-sm leading-relaxed text-ink/70 md:text-left`}>
+              <p className="mt-5 text-center text-sm leading-relaxed text-ink/80 md:text-left">
+                {linkifyEmail(p.costNote)}
+              </p>
+              <p className="mt-2 text-center text-sm leading-relaxed text-ink/70 md:text-left">
                 Outside ages 13–17?{" "}
                 <a
                   href="mailto:dave@goodnoiseproject.com.au"
@@ -218,19 +164,10 @@ function Program({ p }: { p: ProgramConfig }) {
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
-              <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row">
-                {soldOut ? (
-                  <>
-                    <a href="#waitlist" className="gn-btn-primary gn-btn-acid-on-ink text-sm">
-                      Join the waitlist &rarr;
-                    </a>
-                    {alternativeButton("gn-btn-acid-on-ink text-sm")}
-                  </>
-                ) : (
-                  <Link to={p.bookPath} className="gn-btn-primary gn-btn-acid-on-ink text-sm">
-                    Book now &rarr;
-                  </Link>
-                )}
+              <div className="mt-8">
+                <Link to={p.bookPath} className="gn-btn-primary gn-btn-acid-on-ink text-sm">
+                  Book now &rarr;
+                </Link>
               </div>
               <div className="mt-8 max-w-2xl space-y-2 text-base leading-relaxed text-ink/80 md:text-lg">
                 <p>
@@ -383,53 +320,29 @@ function Program({ p }: { p: ProgramConfig }) {
             {p.keptSmall.note}
           </p>
           <div className="mt-8 flex flex-col items-center gap-3">
-            {soldOut ? (
-              <div className="flex flex-col items-center gap-4 sm:flex-row">
-                <a href="#waitlist" className="gn-btn-primary gn-btn-acid-on-dark text-sm">
-                  Join the waitlist &rarr;
-                </a>
-                {alternativeButton("gn-btn-acid-on-dark text-sm")}
-              </div>
-            ) : (
-              <>
-                <Link to={p.bookPath} className="gn-btn-primary gn-btn-acid-on-dark text-sm">
-                  Book now &rarr;
-                </Link>
-                <span className="font-body text-xs font-semibold text-white/70">
-                  ${p.priceDollars} {p.priceNote} · Max {p.maxGroup} musos
-                </span>
-              </>
-            )}
+            <Link to={p.bookPath} className="gn-btn-primary gn-btn-acid-on-dark text-sm">
+              Book now &rarr;
+            </Link>
+            <span className="font-body text-xs font-semibold text-white/70">
+              ${p.priceDollars} {p.priceNote} · Max {p.maxGroup} musos
+            </span>
           </div>
         </div>
       </section>
 
-      {/* Waitlist while full, otherwise "not ready to book" */}
-      <section id={soldOut ? "waitlist" : undefined} className="scroll-mt-20 bg-[var(--gn-acid)]">
+      {/* Not ready to book */}
+      <section className="bg-[var(--gn-acid)]">
         <div className="mx-auto max-w-[1400px] px-5 py-12 text-center md:px-10 md:py-16">
           <div className="gn-card-flat mx-auto max-w-xl text-center">
-            {soldOut ? (
-              <>
-                <span className="gn-eyebrow text-terracotta">{soldOut.badge}</span>
-                <h2 className="font-display mt-4 text-2xl uppercase leading-[0.98] text-ink sm:text-3xl">
-                  {soldOut.heading}
-                </h2>
-                <p className="mt-4 mb-6 text-base leading-relaxed text-ink/80">{soldOut.body}</p>
-                <WaitlistForm source={soldOut.subscribeSource} />
-              </>
-            ) : (
-              <>
-                <h2 className="font-display text-2xl uppercase leading-[0.98] text-ink sm:text-3xl">
-                  Not ready to book? Join the mailing list
-                </h2>
-                <SubscribeForm
-                  source={p.subscribeSource}
-                  variant="compact"
-                  submitLabel="Join the mailing list"
-                  className="mx-auto mt-5 w-full text-left"
-                />
-              </>
-            )}
+            <h2 className="font-display text-2xl uppercase leading-[0.98] text-ink sm:text-3xl">
+              Not ready to book? Join the mailing list
+            </h2>
+            <SubscribeForm
+              source={p.subscribeSource}
+              variant="compact"
+              submitLabel="Join the mailing list"
+              className="mx-auto mt-5 w-full text-left"
+            />
             <p className="mt-4 text-xs leading-relaxed text-ink/70">
               We never spam, and you can unsubscribe anytime.
             </p>
@@ -479,7 +392,7 @@ function Program({ p }: { p: ProgramConfig }) {
             Questions You Might Have
           </h2>
           <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
-            {faqs.map((item) => (
+            {p.faqs.map((item) => (
               <div key={item.q} className="gn-card-flat">
                 <h3 className="font-body text-base font-bold text-ink md:text-lg">{item.q}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-ink/80 md:text-base">

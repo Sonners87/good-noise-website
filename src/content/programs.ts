@@ -68,17 +68,8 @@ export type ProgramConfig = {
   shortDates: string
   /** Shows a NEARLY SOLD OUT label everywhere this program is promoted
       (sitewide exit popup, the other program's popup, the homepage ticker).
-      Flip back to false (or set soldOut) as spots change. */
+      Flip back to false (or set soldOut handling) as spots change. */
   nearlySoldOut: boolean
-  /** Present only while the program is full: every Book button becomes a
-      waitlist one, the booking page closes and the promos say sold out.
-      Same treatment as the spring 2026 program (content/workshops.ts). */
-  soldOut?: {
-    badge: string
-    heading: string
-    body: string
-    subscribeSource: string
-  }
   time: string
   venueName: string
   venueLine: string
@@ -194,13 +185,7 @@ export const northPerth: ProgramConfig = {
   daysWord: "two days",
   dates: "Mon 21 – Tue 22 Dec 2026",
   shortDates: "21–22 Dec",
-  nearlySoldOut: false,
-  soldOut: {
-    badge: "This program is full",
-    heading: "Join the Waitlist",
-    body: "Every spot for 21 \u2013 22 Dec is taken. Pop your details in and we'll come straight to you if a place opens up from a cancellation \u2014 and you'll be first to hear when the next Good Noise program is announced, before it goes public.",
-    subscribeSource: "program-summer-2026-27-north-perth-waitlist",
-  },
+  nearlySoldOut: true,
   time: "9:30am – 2:30pm each day",
   venueName: "Player 1 Music School",
   venueLine: "Player 1 Music School\n5 Woodville Lane, North Perth WA 6006",
@@ -285,7 +270,7 @@ export const northPerth: ProgramConfig = {
   facilitatorHeading: "Who's Running It",
   faqs: sharedFaqs,
   crossLink: {
-    text: "Missed out on December? There's a three-day program in Cockburn in January",
+    text: "Can't make December? There's a three-day program in Cockburn in January",
     href: `${HUB_PATH}/cockburn`,
   },
 
@@ -457,7 +442,7 @@ export const cockburn: ProgramConfig = {
   facilitatorHeading: "Who's Running It",
   faqs: cockburnFaqs,
   crossLink: {
-    text: "North Perth in December is sold out. Join its waitlist",
+    text: "Want something sooner? There's a two-day program in North Perth in December",
     href: `${HUB_PATH}/north-perth`,
   },
 

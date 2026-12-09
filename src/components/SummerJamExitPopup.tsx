@@ -48,12 +48,7 @@ export default function SummerJamExitPopup() {
                 <span className="font-[family-name:var(--gn-font-util)] text-xs font-bold uppercase sm:text-[13px]">
                   {p.shortDates}
                 </span>
-                {(p.soldOut || p.nearlySoldOut) && (
-                  <NearlySoldOutTag
-                    className="absolute -top-3 -right-2"
-                    label={p.soldOut ? "Sold out" : undefined}
-                  />
-                )}
+                {p.nearlySoldOut && <NearlySoldOutTag className="absolute -top-3 -right-2" />}
               </li>
             ))}
           </ul>

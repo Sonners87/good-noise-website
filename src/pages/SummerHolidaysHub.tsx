@@ -30,7 +30,6 @@ const programs = [
     line: "Two days of jamming and songwriting, with recording built in.",
     href: `${HUB_PATH}/north-perth`,
     blue: false,
-    soldOut: Boolean(northPerth.soldOut),
   },
   {
     place: "Cockburn",
@@ -40,7 +39,6 @@ const programs = [
     line: "Two days writing, day three recording it track by track.",
     href: `${HUB_PATH}/cockburn`,
     blue: true,
-    soldOut: Boolean(cockburn.soldOut),
   },
 ]
 
@@ -122,11 +120,6 @@ export default function SummerHolidaysHub() {
                 <h2 className="font-display mt-3 text-3xl uppercase leading-[0.98] text-ink sm:text-4xl">
                   {p.place}
                 </h2>
-                {p.soldOut && (
-                  <p className="font-display mt-3 self-start border-2 border-ink bg-ink px-3 py-2 text-lg uppercase leading-none text-[var(--gn-paper)]">
-                    Sold out
-                  </p>
-                )}
                 <p className="mt-2 font-body text-sm font-semibold text-ink/70">{p.venue}</p>
                 <p className="mt-4 font-body text-lg font-bold text-ink">{p.dates}</p>
                 <p className="mt-3 flex-1 text-base leading-relaxed text-ink/80">{p.line}</p>
@@ -138,7 +131,7 @@ export default function SummerHolidaysHub() {
                     p.blue ? "gn-theme-blue" : ""
                   }`}
                 >
-                  {p.soldOut ? "Join the waitlist" : "See program"} &rarr;
+                  See program &rarr;
                 </Link>
               </div>
             ))}

@@ -23,8 +23,7 @@ const COPY: Record<string, { heading: string; body: string }> = {
 
 export default function ProgramCrossSellPopup({ current }: { current: ProgramConfig }) {
   const other = Object.values(programs).find((p) => p.slug !== current.slug)
-  // No point cross-selling a program that's full.
-  if (!other || other.soldOut || Date.parse(other.startISO) <= Date.now()) return null
+  if (!other || Date.parse(other.startISO) <= Date.now()) return null
   const copy = COPY[other.slug]
   if (!copy) return null
 
@@ -52,7 +51,7 @@ export default function ProgramCrossSellPopup({ current }: { current: ProgramCon
               id={headingId}
               className="font-display mt-3 pr-8 text-[1.9rem] leading-none text-white sm:text-[2.1rem]"
             >
-              {current.soldOut ? "Missed out on this one?" : copy.heading}
+              {copy.heading}
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-[var(--gn-paper)]/80">
               {copy.body}
