@@ -83,6 +83,7 @@ export default function ProgramBook() {
             campLabel={p.campLabel}
             formName={p.formName}
             copingChecklist
+            askHeardAbout={p.slug === "cockburn"}
             stripeUrl={p.stripeUrl}
             programName={p.name}
             cancellationHref={`${p.path}#cancellations`}

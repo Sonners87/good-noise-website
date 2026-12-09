@@ -91,6 +91,17 @@ const travelOptions = [
   { value: "other", label: "They'll be collected by someone else" },
 ]
 
+// Labels double as the submitted values, so Netlify shows readable answers.
+const heardAboutOptions = [
+  "I Googled school holiday activities",
+  "Found you on social media",
+  "I saw an ad",
+  "A friend told me about it",
+  "Through school or a music teacher",
+  "I saw a flyer or poster",
+  "Other",
+]
+
 const todayISODate = new Date().toISOString().slice(0, 10)
 
 type CampSignupFormProps = {
@@ -106,6 +117,8 @@ type CampSignupFormProps = {
   daysLabel?: string
   /** Show the coping checklist when support needs are flagged (summer programs). */
   copingChecklist?: boolean
+  /** Ask "How did you hear about us?". The form in index.html needs the fields too. */
+  askHeardAbout?: boolean
   /** Cancellation tiers shown under the "redirected to Stripe" note. */
   refundPolicy?: { label: string; value: string }[]
 }
@@ -149,6 +162,7 @@ export default function CampSignupForm({
   daysLabel = "two days",
   refundPolicy,
   copingChecklist = false,
+  askHeardAbout = false,
 }: CampSignupFormProps) {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState(false)
@@ -165,6 +179,8 @@ export default function CampSignupForm({
   const healthDisclosed = allergies === "yes" || medication === "yes" || supportNeeds === "yes"
 
   const [healthInfoConsent, setHealthInfoConsent] = useState(false)
+
+  const [heardAbout, setHeardAbout] = useState("")
 
   const [flagged, setFlagged] = useState(false)
 
@@ -611,6 +627,42 @@ export default function CampSignupForm({
             </label>
           )}
         </div>
+
+        {askHeardAbout && (
+          <div className="grid grid-cols-1 gap-3">
+            <label className="flex flex-col gap-2">
+              <span className={labelClass}>How did you hear about us?</span>
+              <select
+                required
+                name="heardAbout"
+                className={inputClass}
+                value={heardAbout}
+                onChange={(e) => setHeardAbout(e.target.value)}
+              >
+                <option value="" disabled>
+                  Choose one
+                </option>
+                {heardAboutOptions.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <ConditionalReveal show={heardAbout === "Other"}>
+              <label className="flex flex-col gap-2">
+                <span className={labelClass}>Where did you hear about us?</span>
+                <input
+                  required
+                  type="text"
+                  name="heardAboutOther"
+                  maxLength={120}
+                  className={inputClass}
+                />
+              </label>
+            </ConditionalReveal>
+          </div>
+        )}
       </div>
 
       {/* 4. PARENT/GUARDIAN CONSENT — TERMS AND CONDITIONS */}
