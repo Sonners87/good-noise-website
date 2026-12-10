@@ -98,7 +98,6 @@ const heardAboutOptions = [
   "I saw an ad",
   "A friend told me about it",
   "Through school or a music teacher",
-  "I saw a flyer or poster",
   "Other",
 ]
 
