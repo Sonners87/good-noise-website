@@ -6,6 +6,7 @@ import PageHero from "../components/PageHero"
 import Footer from "../components/Footer"
 import CampSignupForm from "../components/CampSignupForm"
 import SubscribeForm from "../components/SubscribeForm"
+import WaitlistForm from "../components/WaitlistForm"
 import PillButton from "../components/PillButton"
 import Placeholder, { SHOW_PLACEHOLDERS } from "../components/afterschool/Placeholder"
 import NotFound from "./NotFound"
@@ -21,7 +22,7 @@ export default function ProgramBook() {
   // pay. Preview builds still show the form (with a warning) so it can be
   // reviewed; production shows a holding message instead.
   const stripeReady = Boolean(p && !p.stripeUrl.includes("PLACEHOLDER"))
-  const showForm = stripeReady || SHOW_PLACEHOLDERS
+  const showForm = !p?.soldOut && (stripeReady || SHOW_PLACEHOLDERS)
 
   usePageSeo({
     title: p ? `Book Your Place: ${p.place} | Good Noise Project` : "Page Not Found | Good Noise Project",
@@ -35,6 +36,32 @@ export default function ProgramBook() {
   }, [p, showForm])
 
   if (!p) return <NotFound />
+
+  // Nothing links here while the program is full, but old ads, emails and
+  // bookmarks still can, so it must not show a working checkout.
+  if (p.soldOut) {
+    return (
+      <>
+        <PageHero>
+          <h1 className="font-display text-4xl leading-[0.98] text-white sm:text-5xl md:text-6xl">
+            {p.soldOut.heading}
+          </h1>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-white/85 md:text-lg">
+            {p.soldOut.body}
+          </p>
+          <div className="gn-card-flat mt-10 max-w-xl">
+            <WaitlistForm source={p.soldOut.subscribeSource} />
+          </div>
+          <div className="mt-10">
+            <PillButton href={p.path} variant="onBlue">
+              Back to the program details
+            </PillButton>
+          </div>
+        </PageHero>
+        <Footer />
+      </>
+    )
+  }
 
   if (!showForm) {
     return (

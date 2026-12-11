@@ -18,7 +18,8 @@ const NORTH_PERTH_OFF = Date.parse("2026-12-21T00:00:00+08:00")
 const TICKER_OFF = Date.parse("2027-01-12T00:00:00+08:00")
 
 function label(p: ProgramConfig) {
-  return `${p.place} ${p.shortDates}${p.nearlySoldOut ? " — nearly sold out" : ""}`
+  const status = p.soldOut ? " — sold out" : p.nearlySoldOut ? " — nearly sold out" : ""
+  return `${p.place} ${p.shortDates}${status}`
 }
 
 function currentItems(now: number): string[] | null {

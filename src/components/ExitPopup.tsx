@@ -137,12 +137,12 @@ export default function ExitPopup({ storageKey, headingId, className = "", child
 }
 
 /** The tilted NEARLY SOLD OUT label, shared by every summer promo. */
-export function NearlySoldOutTag({ className = "" }: { className?: string }) {
+export function NearlySoldOutTag({ className = "", label = "Nearly sold out" }: { className?: string; label?: string }) {
   return (
     <span
       className={`inline-block -rotate-3 border-2 border-[var(--gn-ink)] bg-[var(--gn-acid)] px-2 py-0.5 font-[family-name:var(--gn-font-util)] text-[10px] font-bold tracking-[0.1em] text-[var(--gn-ink)] uppercase sm:text-[11px] ${className}`}
     >
-      Nearly sold out
+      {label}
     </span>
   )
 }
