@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /musician-intake
-Disallow: /spring-holiday-survey
+Disallow: /summer-north-perth-pre-survey
 Disallow: /spring-program-survey
 
 Sitemap: https://goodnoiseproject.com.au/sitemap.xml
