@@ -15,8 +15,8 @@ export default function Programs() {
         </h2>
 
         <p className="mt-5 max-w-lg text-base leading-relaxed text-white/85 md:text-lg">
-          From high schoolers writing their first song to dads picking up a
-          guitar again — we hope to cater to every aged muso.
+          From a first song to a first time playing in a band, we want every
+          young musician to have somewhere to make it happen.
         </p>
 
         <Link
