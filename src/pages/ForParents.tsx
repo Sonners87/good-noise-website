@@ -36,7 +36,7 @@ export default function ForParents() {
     title: "Music Programs for Teens in Perth: Parent Info | Good Noise",
     description:
       "Thinking about music programs for teens in Perth? Here's what happens in the room, who runs it, how we keep young people safe, and how to reach us.",
-    path: "/for-parents",
+    path: "/for-parents/",
   })
 
   return (
@@ -61,7 +61,7 @@ export default function ForParents() {
                   <>
                     , including our{" "}
                     <Link
-                      to="/school-holiday-music-camp-perth"
+                      to="/school-holiday-music-camp-perth/"
                       className="font-semibold text-ink underline decoration-2 underline-offset-4 hover:text-[var(--gn-ink)]"
                     >
                       holiday music program for teens
@@ -118,7 +118,7 @@ export default function ForParents() {
                   dedicated mentor to young people.
                 </p>
                 <Link
-                  to="/about"
+                  to="/about/"
                   className="mt-3 inline-block font-semibold text-ink underline decoration-2 underline-offset-4 hover:text-[var(--gn-ink)]"
                 >
                   Read Dave's story &rarr;
@@ -173,7 +173,7 @@ export default function ForParents() {
               Have a question we haven't covered here? Get in touch
               directly.
             </p>
-            <Link to="/contact" className="gn-btn-v2 mt-5 text-[13px]">
+            <Link to="/contact/" className="gn-btn-v2 mt-5 text-[13px]">
               Get in touch &rarr;
             </Link>
           </div>

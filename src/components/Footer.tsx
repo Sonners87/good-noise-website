@@ -14,25 +14,25 @@ export default function Footer() {
         </span>
         <nav className="flex flex-wrap justify-center gap-6 md:gap-8">
           <Link
-            to="/contact"
+            to="/contact/"
             className="font-body font-semibold text-sm text-cream/80 transition hover:text-sage"
           >
             Contact
           </Link>
           <Link
-            to="/workshops"
+            to="/workshops/"
             className="font-body font-semibold text-sm text-cream/80 transition hover:text-sage"
           >
             Workshops
           </Link>
           <Link
-            to="/after-school-programs"
+            to="/after-school-programs/"
             className="font-body font-semibold text-sm text-cream/80 transition hover:text-sage"
           >
             After-School Programs
           </Link>
           <Link
-            to="/about-the-project"
+            to="/about-the-project/"
             className="font-body font-semibold text-sm text-cream/80 transition hover:text-sage"
           >
             About the Project
@@ -58,25 +58,25 @@ export default function Footer() {
         </span>
         <nav className="flex flex-wrap gap-x-6 gap-y-3 md:gap-x-8">
           <Link
-            to="/child-safety-policy"
+            to="/child-safety-policy/"
             className="font-body font-semibold text-sm text-cream/80 transition hover:text-sage"
           >
             Child Safety Policy
           </Link>
           <Link
-            to="/photography-policy"
+            to="/photography-policy/"
             className="font-body font-semibold text-sm text-cream/80 transition hover:text-sage"
           >
             Photography, Filming and Recording Policy
           </Link>
           <Link
-            to="/privacy"
+            to="/privacy/"
             className="font-body font-semibold text-sm text-cream/80 transition hover:text-sage"
           >
             Privacy Collection Notice
           </Link>
           <Link
-            to="/after-school-programs/safety"
+            to="/after-school-programs/safety/"
             className="font-body font-semibold text-sm text-cream/80 transition hover:text-sage"
           >
             After-School Safety and Paperwork

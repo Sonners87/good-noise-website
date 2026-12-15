@@ -9,7 +9,7 @@ const PAGE_DESCRIPTION = "Request the Good Noise Project after-school programs i
 
 export default function AfterSchoolRequest() {
   useEffect(() => {
-    setLandingPageMeta(PAGE_TITLE, PAGE_DESCRIPTION, { canonicalPath: "/after-school-programs/request" })
+    setLandingPageMeta(PAGE_TITLE, PAGE_DESCRIPTION, { canonicalPath: "/after-school-programs/request/" })
   }, [])
 
   return (

@@ -28,7 +28,7 @@ export default function Facilitator({ extraParagraph }: { extraParagraph?: strin
 
           <FacilitatorContact className="mt-6" />
 
-          <Link to="/about" className="gn-btn-secondary mt-9 text-[13px]">
+          <Link to="/about/" className="gn-btn-secondary mt-9 text-[13px]">
             Read Dave's story &rarr;
           </Link>
         </div>

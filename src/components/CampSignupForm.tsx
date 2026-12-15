@@ -157,7 +157,7 @@ export default function CampSignupForm({
   formName = "camp-signup",
   stripeUrl,
   programName = "2026 Spring Holidays Jam Program",
-  cancellationHref = "/workshops/2026-spring-holidays#cancellations",
+  cancellationHref = "/workshops/2026-spring-holidays/#cancellations",
   daysLabel = "two days",
   refundPolicy,
   copingChecklist = false,
@@ -756,7 +756,7 @@ export default function CampSignupForm({
             Cancellation and Refund Policy
           </Link>{" "}
           and{" "}
-          <Link to="/privacy" className={linkClass}>
+          <Link to="/privacy/" className={linkClass}>
             Privacy Collection Notice
           </Link>
           .

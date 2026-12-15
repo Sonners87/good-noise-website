@@ -52,7 +52,7 @@ export const upcomingProgram: UpcomingProgram = {
   ],
   ages: "13-17",
   ctaLabel: "Choose your program",
-  ctaHref: "/workshops/summer-holidays-2026-27",
+  ctaHref: "/workshops/summer-holidays-2026-27/",
   event: null,
-  bookingUrl: "https://goodnoiseproject.com.au/workshops/summer-holidays-2026-27",
+  bookingUrl: "https://goodnoiseproject.com.au/workshops/summer-holidays-2026-27/",
 }

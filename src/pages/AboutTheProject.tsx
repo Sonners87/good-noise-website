@@ -45,7 +45,7 @@ const safetyPoints = [
 ]
 
 export default function AboutTheProject() {
-  usePageSeo({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: "/about-the-project" })
+  usePageSeo({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: "/about-the-project/" })
 
   return (
     <>
@@ -189,9 +189,9 @@ export default function AboutTheProject() {
             </ul>
             <ul className="mt-8 flex flex-col gap-2 text-sm font-semibold">
               {[
-                { label: "Child Safety Policy", href: "/child-safety-policy" },
-                { label: "Photography, Filming and Recording Policy", href: "/photography-policy" },
-                { label: "Safety and paperwork for after-school programs", href: "/after-school-programs/safety" },
+                { label: "Child Safety Policy", href: "/child-safety-policy/" },
+                { label: "Photography, Filming and Recording Policy", href: "/photography-policy/" },
+                { label: "Safety and paperwork for after-school programs", href: "/after-school-programs/safety/" },
               ].map((link) => (
                 <li key={link.href}>
                   <Link to={link.href} className="underline decoration-2 underline-offset-4 hover:text-[var(--gn-acid)]">
@@ -209,12 +209,12 @@ export default function AboutTheProject() {
         <div className={sectionInner}>
           <h2 className={h2Class}>Programs</h2>
           <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
-            <Link to="/workshops" className="gn-card-flat block transition hover:bg-ink hover:text-cream">
+            <Link to="/workshops/" className="gn-card-flat block transition hover:bg-ink hover:text-cream">
               <h3 className="font-display text-xl">School holiday programs</h3>
               <p className="mt-3 text-sm leading-relaxed">Short, intensive programs for young musicians in Perth.</p>
               <span className="mt-4 inline-block text-sm font-semibold">See workshops &rarr;</span>
             </Link>
-            <Link to="/after-school-programs" className="gn-card-flat block transition hover:bg-ink hover:text-cream">
+            <Link to="/after-school-programs/" className="gn-card-flat block transition hover:bg-ink hover:text-cream">
               <h3 className="font-display text-xl">After-school programs</h3>
               <p className="mt-3 text-sm leading-relaxed">
                 Weekly songwriting, jamming and recording programs for councils, schools and youth organisations.
@@ -231,7 +231,7 @@ export default function AboutTheProject() {
                 a dedicated mentor to young people.
               </p>
               <FacilitatorContact className="mt-5" />
-              <Link to="/about" className="gn-btn-secondary mt-7 text-[13px]">
+              <Link to="/about/" className="gn-btn-secondary mt-7 text-[13px]">
                 Meet Dave &rarr;
               </Link>
             </div>
@@ -250,10 +250,10 @@ export default function AboutTheProject() {
         <div className="mx-auto max-w-[1400px] px-5 pb-24 pt-16 text-center md:px-10 md:pb-32 md:pt-24">
           <h2 className={`${h2Class} mx-auto max-w-3xl`}>Want to be part of it?</h2>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <PillButton href="/contact" variant="onLight">
+            <PillButton href="/contact/" variant="onLight">
               Get in touch
             </PillButton>
-            <PillButton href="/stay-in-touch" variant="outline">
+            <PillButton href="/stay-in-touch/" variant="outline">
               Join the community
             </PillButton>
           </div>

@@ -12,7 +12,7 @@ export default function Workshops() {
     title: "Music Workshops for Teens in Perth | Good Noise Project",
     description:
       "Music workshops for teens in Perth. Our summer holiday jam programs for ages 13–17 run in North Perth in December 2026 and Cockburn in January 2027.",
-    path: "/workshops",
+    path: "/workshops/",
   })
 
   // Same list the homepage's "What's coming up" section renders, so the two
@@ -35,7 +35,7 @@ export default function Workshops() {
         <p className="mt-3 max-w-xl text-base leading-relaxed text-white/85 md:text-lg">
           Looking for a weekly program for a council, school or youth
           organisation? See our{" "}
-          <Link to="/after-school-programs" className="font-semibold underline decoration-2 underline-offset-4 hover:text-terracotta">
+          <Link to="/after-school-programs/" className="font-semibold underline decoration-2 underline-offset-4 hover:text-terracotta">
             after-school programs
           </Link>
           .
@@ -45,7 +45,7 @@ export default function Workshops() {
         <p className="mt-3 max-w-xl text-base leading-relaxed text-white/85 md:text-lg">
           Full details on our{" "}
           <Link
-            to="/school-holiday-music-camp-perth"
+            to="/school-holiday-music-camp-perth/"
             className="font-semibold underline decoration-2 underline-offset-4 hover:text-terracotta"
           >
             school holidays music workshop in North Perth
@@ -63,7 +63,7 @@ export default function Workshops() {
                 key={workshop.slug}
                 status="live"
                 headingLevel={2}
-                href={`/workshops/${workshop.slug}`}
+                href={`/workshops/${workshop.slug}/`}
                 title={workshop.title}
                 blurb={workshop.teaser}
                 whoFor={workshopWhoFor(workshop.slug)}
@@ -77,7 +77,7 @@ export default function Workshops() {
               <WorkshopCard
                 status="live"
                 headingLevel={2}
-                href={`/workshops/${songwritingOct.slug}`}
+                href={`/workshops/${songwritingOct.slug}/`}
                 title={songwritingOct.title}
                 blurb={songwritingOct.teaser}
                 whoFor={workshopWhoFor(songwritingOct.slug)}

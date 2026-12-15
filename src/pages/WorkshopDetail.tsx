@@ -776,7 +776,7 @@ export default function WorkshopDetail({ slug: slugProp }: { slug?: string } = {
                 <p className="mt-5 text-sm leading-relaxed text-ink/70">
                   No spam, unsubscribe any time.{" "}
                   <Link
-                    to="/stay-in-touch"
+                    to="/stay-in-touch/"
                     className="font-semibold text-terracotta underline decoration-2 underline-offset-4 hover:text-ink"
                   >
                     More about staying in touch &rarr;
@@ -812,7 +812,7 @@ export default function WorkshopDetail({ slug: slugProp }: { slug?: string } = {
                 <p className="mt-5 text-sm leading-relaxed text-ink/70">
                   No spam, unsubscribe any time.{" "}
                   <Link
-                    to="/stay-in-touch"
+                    to="/stay-in-touch/"
                     className="font-semibold text-terracotta underline decoration-2 underline-offset-4 hover:text-ink"
                   >
                     More about staying in touch &rarr;
@@ -830,7 +830,7 @@ export default function WorkshopDetail({ slug: slugProp }: { slug?: string } = {
                 Can't make these dates?
               </p>
               <div className="mt-5">
-                <PillButton href="/stay-in-touch" variant={theme.ctaStripButton}>
+                <PillButton href="/stay-in-touch/" variant={theme.ctaStripButton}>
                   Get notified about future workshops
                 </PillButton>
               </div>
@@ -863,7 +863,7 @@ export default function WorkshopDetail({ slug: slugProp }: { slug?: string } = {
                 Running a program outside school hours for a council or youth
                 organisation? See our{" "}
                 <Link
-                  to="/after-school-programs"
+                  to="/after-school-programs/"
                   className="font-semibold underline decoration-2 underline-offset-4 hover:text-terracotta"
                 >
                   after-school programs

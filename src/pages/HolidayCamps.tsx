@@ -98,7 +98,7 @@ export default function HolidayCamps() {
                     Ages 11–14
                   </span>
                   <CampButton
-                    href="/workshops/songwriting-oct-2026"
+                    href="/workshops/songwriting-oct-2026/"
                     variant="sage"
                     sizeClassName="px-7 py-3.5 text-base md:px-9 md:py-4 md:text-lg"
                   >
@@ -114,7 +114,7 @@ export default function HolidayCamps() {
                     Ages 15–18
                   </span>
                   <CampButton
-                    href="/workshops/songwriting-sep-2026"
+                    href="/workshops/songwriting-sep-2026/"
                     variant="primary"
                     sizeClassName="px-7 py-3.5 text-base md:px-9 md:py-4 md:text-lg"
                   >
@@ -191,7 +191,7 @@ export default function HolidayCamps() {
                   something they carry with them for years.
                 </p>
                 <CampButton
-                  href="/workshops/songwriting-oct-2026"
+                  href="/workshops/songwriting-oct-2026/"
                   variant="sage"
                   className="mt-8 self-start"
                 >
@@ -230,7 +230,7 @@ export default function HolidayCamps() {
                   and maybe do something they've never done before.
                 </p>
                 <CampButton
-                  href="/workshops/songwriting-sep-2026"
+                  href="/workshops/songwriting-sep-2026/"
                   variant="primary"
                   className="mt-8 self-start"
                 >

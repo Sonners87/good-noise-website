@@ -12,7 +12,7 @@ export default function ChildSafetyPolicy() {
     title: "Child Safety Policy | Good Noise Project",
     description:
       "How Good Noise Project keeps young people safe at its music workshops in Perth, following the National Principles for Child Safe Organisations.",
-    path: "/child-safety-policy",
+    path: "/child-safety-policy/",
   })
 
   return (
@@ -266,7 +266,7 @@ export default function ChildSafetyPolicy() {
                   9.1 If you have a concern about the safety or wellbeing of
                   a child or young person in connection with Good Noise Project,
                   please{" "}
-                  <Link to="/contact" className={linkClass}>
+                  <Link to="/contact/" className={linkClass}>
                     contact us
                   </Link>
                   .

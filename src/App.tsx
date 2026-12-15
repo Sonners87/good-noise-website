@@ -80,7 +80,7 @@ function App() {
               SHOW_FOR_SCHOOLS_PAGE ? (
                 <WorkshopDetail slug="in-school-songwriting" />
               ) : (
-                <Navigate to="/after-school-programs" replace />
+                <Navigate to="/after-school-programs/" replace />
               )
             }
           />

@@ -24,7 +24,7 @@ const linkClass = "underline decoration-2 underline-offset-4 hover:text-ink/70"
 export default function AfterSchoolSafety() {
   useEffect(() => {
     setLandingPageMeta(PAGE_TITLE, PAGE_DESCRIPTION, {
-      canonicalPath: "/after-school-programs/safety",
+      canonicalPath: "/after-school-programs/safety/",
     })
   }, [])
 
@@ -33,7 +33,7 @@ export default function AfterSchoolSafety() {
       <section className="bg-[var(--gn-pink)] text-ink">
         <Header tone="onLight" />
         <div className="mx-auto max-w-[1400px] px-5 pb-16 pt-10 md:px-10 md:pb-24 md:pt-16">
-          <Link to="/after-school-programs" className="font-body text-sm font-semibold text-ink/80 hover:text-ink">
+          <Link to="/after-school-programs/" className="font-body text-sm font-semibold text-ink/80 hover:text-ink">
             &larr; After-school programs
           </Link>
           <h1 className="font-display mt-6 text-4xl leading-[0.98] sm:text-5xl md:text-6xl">{safetyPage.heading}</h1>
@@ -69,7 +69,7 @@ export default function AfterSchoolSafety() {
           </ul>
 
           <div className="mt-12 flex flex-col gap-3 sm:flex-row">
-            <PillButton href="/after-school-programs/contact" variant="onLight">
+            <PillButton href="/after-school-programs/contact/" variant="onLight">
               Ask a question
             </PillButton>
           </div>

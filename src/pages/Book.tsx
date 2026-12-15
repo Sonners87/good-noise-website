@@ -52,7 +52,7 @@ export default function Book() {
           </div>
 
           <div className="mt-10">
-            <PillButton href="/workshops/2026-spring-holidays" variant="onBlue">
+            <PillButton href="/workshops/2026-spring-holidays/" variant="onBlue">
               Back to the program details
             </PillButton>
           </div>

@@ -9,7 +9,7 @@ export default function Contact() {
     title: "Contact Us | Good Noise Project",
     description:
       "Get in touch with Good Noise Project in Perth about workshops, bookings or anything else. No question's too small, and getting in touch doesn't commit you.",
-    path: "/contact",
+    path: "/contact/",
   })
 
   return (

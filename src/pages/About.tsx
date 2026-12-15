@@ -23,7 +23,7 @@ export default function About() {
     title: "About Dave Sonntag, Youth Music Mentor | Good Noise Project",
     description:
       "Meet Dave Sonntag, the drummer and singer-songwriter who started Good Noise Project, a community music program for young people in Perth, WA.",
-    path: "/about",
+    path: "/about/",
   })
 
   return (

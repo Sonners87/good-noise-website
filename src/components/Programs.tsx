@@ -20,7 +20,7 @@ export default function Programs() {
         </p>
 
         <Link
-          to="/workshops"
+          to="/workshops/"
           className="group relative mt-10 block overflow-hidden border-2 border-ink"
           aria-label="Explore Good Noise Project workshops"
         >

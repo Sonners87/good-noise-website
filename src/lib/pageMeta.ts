@@ -1,7 +1,7 @@
 // Older helpers, still used by the /after-school-programs pages. New pages use
 // usePageSeo (src/lib/seo/usePageSeo.ts), which also handles robots, og:locale
 // and the trailing-slash canonical.
-import { SITE_URL } from "./seo/site"
+import { SITE_URL, absoluteUrl } from "./seo/site"
 export { SITE_URL }
 
 function setMetaByName(name: string, content: string) {
@@ -35,8 +35,10 @@ export function setPageMeta(title: string, description: string) {
 // Sets (or updates) the canonical link for the current page. Exported on its
 // own for pages that only need a self-referencing canonical without the
 // rest of the Open Graph/JSON-LD machinery below.
+// Always the trailing-slash form (see absoluteUrl), whichever way the path is
+// written or the visitor arrived.
 export function setCanonical(path: string) {
-  const canonicalUrl = `${SITE_URL}${path}`
+  const canonicalUrl = absoluteUrl(path)
   let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
   if (!canonical) {
     canonical = document.createElement("link")
@@ -67,7 +69,7 @@ export function setLandingPageMeta(
 ) {
   setPageMeta(title, description)
   setCanonical(canonicalPath)
-  const canonicalUrl = `${SITE_URL}${canonicalPath}`
+  const canonicalUrl = absoluteUrl(canonicalPath)
 
   setMetaByProperty("og:type", "website")
   setMetaByProperty("og:site_name", "Good Noise Project")

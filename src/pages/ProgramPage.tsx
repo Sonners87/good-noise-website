@@ -138,7 +138,7 @@ function Program({ p }: { p: ProgramConfig }) {
                   </Link>
                 )}
                 <Link
-                  to={HUB_PATH}
+                  to={`${HUB_PATH}/`}
                   className="font-body text-sm font-semibold text-ink underline decoration-2 underline-offset-4 hover:text-[var(--gn-paper)]"
                 >
                   &larr; All summer programs
@@ -461,7 +461,7 @@ function Program({ p }: { p: ProgramConfig }) {
                 have years of experience mentoring and facilitating with young people.
               </p>
               <Link
-                to="/about"
+                to="/about/"
                 className="inline-block font-semibold text-terracotta underline decoration-2 underline-offset-4 hover:text-ink"
               >
                 More about Dave &rarr;
@@ -535,7 +535,7 @@ function Program({ p }: { p: ProgramConfig }) {
           </Link>
           <p className="mt-4">
             <Link
-              to={HUB_PATH}
+              to={`${HUB_PATH}/`}
               className="font-body text-sm font-semibold text-ink/80 underline decoration-2 underline-offset-4 hover:text-[var(--gn-paper)]"
             >
               &larr; Back to all summer programs

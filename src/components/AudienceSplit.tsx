@@ -6,9 +6,9 @@ import { Link } from "react-router-dom"
 // rotation (never used for the pink highlight-block or acid-CTA roles
 // elsewhere on the page, since here they're just flat fills).
 const blocks: { label: string; href: string; background: string; rotate: string }[] = [
-  { label: "For Young Musos", href: "/workshops", background: "var(--gn-acid)", rotate: "-0.6deg" },
-  { label: "For Parents", href: "/for-parents", background: "var(--gn-pink)", rotate: "0.5deg" },
-  { label: "For Schools, Councils and Organisations", href: "/after-school-programs", background: "var(--gn-paper-soft)", rotate: "-0.4deg" },
+  { label: "For Young Musos", href: "/workshops/", background: "var(--gn-acid)", rotate: "-0.6deg" },
+  { label: "For Parents", href: "/for-parents/", background: "var(--gn-pink)", rotate: "0.5deg" },
+  { label: "For Schools, Councils and Organisations", href: "/after-school-programs/", background: "var(--gn-paper-soft)", rotate: "-0.4deg" },
 ]
 
 export default function AudienceSplit() {

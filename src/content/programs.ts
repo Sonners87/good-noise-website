@@ -181,7 +181,7 @@ export const northPerth: ProgramConfig = {
   name: "North Perth Summer Holidays Jam Program",
   formName: "december-2026-signup-north-perth",
   campLabel: "North Perth, December 2026 (21–22 Dec)",
-  path: `${HUB_PATH}/north-perth`,
+  path: `${HUB_PATH}/north-perth/`,
   bookPath: `${HUB_PATH}/north-perth/book`,
   confirmedPath: `${HUB_PATH}/north-perth/confirmed`,
 
@@ -286,7 +286,7 @@ export const northPerth: ProgramConfig = {
   faqs: sharedFaqs,
   crossLink: {
     text: "Missed out on December? There's a three-day program in Cockburn in January",
-    href: `${HUB_PATH}/cockburn`,
+    href: `${HUB_PATH}/cockburn/`,
   },
 
   refundPolicy: sharedRefundPolicy,
@@ -347,7 +347,7 @@ export const cockburn: ProgramConfig = {
   name: "Cockburn Summer Holidays Jam Program",
   formName: "january-2027-signup-cockburn",
   campLabel: "Cockburn, January 2027 (11–13 Jan)",
-  path: `${HUB_PATH}/cockburn`,
+  path: `${HUB_PATH}/cockburn/`,
   bookPath: `${HUB_PATH}/cockburn/book`,
   confirmedPath: `${HUB_PATH}/cockburn/confirmed`,
 
@@ -458,7 +458,7 @@ export const cockburn: ProgramConfig = {
   faqs: cockburnFaqs,
   crossLink: {
     text: "North Perth in December is sold out. Join its waitlist",
-    href: `${HUB_PATH}/north-perth`,
+    href: `${HUB_PATH}/north-perth/`,
   },
 
   refundPolicy: sharedRefundPolicy,

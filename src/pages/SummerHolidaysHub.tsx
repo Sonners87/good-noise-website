@@ -28,7 +28,7 @@ const programs = [
     dates: "Mon 21 – Tue 22 Dec 2026",
     length: "2 days",
     line: "Two days of jamming and songwriting, with recording built in.",
-    href: `${HUB_PATH}/north-perth`,
+    href: `${HUB_PATH}/north-perth/`,
     blue: false,
     soldOut: Boolean(northPerth.soldOut),
   },
@@ -38,7 +38,7 @@ const programs = [
     dates: "Mon 11 – Wed 13 Jan 2027",
     length: "3 days",
     line: "Two days writing, day three recording it track by track.",
-    href: `${HUB_PATH}/cockburn`,
+    href: `${HUB_PATH}/cockburn/`,
     blue: true,
     soldOut: Boolean(cockburn.soldOut),
   },
@@ -194,7 +194,7 @@ export default function SummerHolidaysHub() {
               </p>
               <p>All facilitators hold a current WA Working With Children Check.</p>
               <Link
-                to="/about"
+                to="/about/"
                 className="inline-block font-semibold text-terracotta underline decoration-2 underline-offset-4 hover:text-ink"
               >
                 More about Dave &rarr;

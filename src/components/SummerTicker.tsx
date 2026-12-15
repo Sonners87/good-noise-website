@@ -47,7 +47,7 @@ export default function SummerTicker() {
 
   return (
     <Link
-      to={HUB_PATH}
+      to={`${HUB_PATH}/`}
       aria-label={`Summer Jam signups open: ${items.slice(1).join(", ")}. See the programs.`}
       className="gn-ticker-link relative z-30 block overflow-hidden border-b-2 border-[var(--gn-ink)] bg-[var(--gn-acid)] py-3 font-[family-name:var(--gn-font-util)] text-sm font-bold tracking-[0.06em] whitespace-nowrap text-[var(--gn-ink)] uppercase md:py-3.5 md:text-lg"
     >

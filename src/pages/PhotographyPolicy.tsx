@@ -12,7 +12,7 @@ export default function PhotographyPolicy() {
     title: "Photography, Filming and Recording Policy | Good Noise",
     description:
       "What Good Noise Project photographs and records at workshops, how consent works, how images are stored, and how to withdraw permission at any time.",
-    path: "/photography-policy",
+    path: "/photography-policy/",
   })
 
   return (

@@ -47,7 +47,7 @@ const structuredData = [
     "@type": "Service",
     name: "After-school music programs",
     description: PAGE_DESCRIPTION,
-    url: `${SITE_URL}/after-school-programs`,
+    url: `${SITE_URL}/after-school-programs/`,
     provider: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Good Noise Project" },
     areaServed: { "@type": "City", name: "Perth" },
     audience: { "@type": "PeopleAudience", suggestedMinAge: 10, suggestedMaxAge: 18 },
@@ -77,7 +77,7 @@ function Tick({ className = "" }: { className?: string }) {
 export default function AfterSchoolPrograms() {
   useEffect(() => {
     setLandingPageMeta(PAGE_TITLE, PAGE_DESCRIPTION, {
-      canonicalPath: "/after-school-programs",
+      canonicalPath: "/after-school-programs/",
       structuredData,
     })
   }, [])
@@ -306,7 +306,7 @@ export default function AfterSchoolPrograms() {
               <h2 className={h2Class}>{meetDave.heading}</h2>
               <p className="mt-6 max-w-lg text-base leading-relaxed text-ink/85 md:text-lg">{meetDave.text}</p>
               <FacilitatorContact className="mt-5" />
-              <Link to="/about" className="gn-btn-secondary mt-7 text-[13px]">
+              <Link to="/about/" className="gn-btn-secondary mt-7 text-[13px]">
                 {meetDave.linkLabel} &rarr;
               </Link>
             </div>

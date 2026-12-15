@@ -59,7 +59,7 @@ export default function SummerJamExitPopup() {
           </ul>
 
           <Link
-            to={HUB_PATH}
+            to={`${HUB_PATH}/`}
             onClick={dismiss}
             className="gn-btn-primary mt-5 block w-full text-center text-sm"
           >

@@ -50,7 +50,7 @@ const retentionRows: { label: string; value: ReactNode }[] = [
     value: (
       <>
         While consent is current — see our{" "}
-        <Link to="/photography-policy" className={linkClass}>
+        <Link to="/photography-policy/" className={linkClass}>
           Photography Policy
         </Link>
       </>
@@ -63,7 +63,7 @@ export default function Privacy() {
     title: "Privacy Collection Notice | Good Noise Project",
     description:
       "What personal information Good Noise Project collects when you book or use this website, why, who sees it, and how to access, correct or delete it.",
-    path: "/privacy",
+    path: "/privacy/",
   })
 
   return (

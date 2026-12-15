@@ -15,7 +15,7 @@ export default function StayInTouch() {
     title: "Stay in Touch: Join the Mailing List | Good Noise Project",
     description:
       "Join the Good Noise Project mailing list to hear about new music workshops for young people in Perth first, with priority access. No spam, unsubscribe anytime.",
-    path: "/stay-in-touch",
+    path: "/stay-in-touch/",
   })
 
   return (

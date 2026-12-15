@@ -35,7 +35,7 @@ export default function IntroSection() {
           <p>
             Our next one is a{" "}
             <Link
-              to="/school-holiday-music-camp-perth"
+              to="/school-holiday-music-camp-perth/"
               className="font-semibold text-terracotta underline decoration-2 underline-offset-4 hover:text-ink"
             >
               school holiday music camp

@@ -9,7 +9,7 @@ import type { PageSeo } from "./usePageSeo"
 
 export const SUMMER_HUB_CRUMBS = [
   { name: "Home", path: "/" },
-  { name: "Workshops", path: "/workshops" },
+  { name: "Workshops", path: "/workshops/" },
   { name: "Summer Holidays 2026–27", path: HUB_PATH },
 ]
 

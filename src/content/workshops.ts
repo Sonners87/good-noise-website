@@ -145,7 +145,7 @@ const allWorkshops: Record<string, Workshop> = {
       { label: "How much", value: "$80" },
     ],
     ctaLabel: "Book your place",
-    ctaHref: "/book-2026-spring-holidays",
+    ctaHref: "/book-2026-spring-holidays/",
     introParagraphs: [
       "Good Noise Project presents a two-day jam program in Perth, set inside a room full of instruments begging to be picked up.",
       "You'll join several other young musos in a safe space and jam out an original song together — lyrics, melody, harmonies, chords, the lot. There's no judgement, no benchmarks, no performance marks — except that you have fun and make awesome connections with other music-lovers. Who knows, maybe you'll find yourself the members of your first band.",
@@ -191,7 +191,7 @@ const allWorkshops: Record<string, Workshop> = {
     facilitatorBio:
       "Running the show is Dave Sonntag — a multi-instrumentalist who's spent years on stages and in studios, and is dedicated to helping young people find their footing through music.",
     facilitatorLinkLabel: "More about Dave",
-    facilitatorLinkHref: "/about",
+    facilitatorLinkHref: "/about/",
     prerequisites:
       "While we prefer each participant has prior music experience, exceptions can be made for those with a big interest in starting to play. We don't focus on music theory, but a willingness to learn about songwriting, composition and playing together is a must.",
     scholarshipNote:
@@ -237,14 +237,14 @@ const allWorkshops: Record<string, Workshop> = {
       { label: "Group size", value: "Max 12 musos" },
     ],
     ctaLabel: "Choose your program",
-    ctaHref: "/workshops/summer-holidays-2026-27",
+    ctaHref: "/workshops/summer-holidays-2026-27/",
     introParagraphs: [],
     highlightsHeading: "",
     highlights: [],
     facilitatorHeading: "Who's Running It",
     facilitatorBio: "",
     facilitatorLinkLabel: "More about Dave",
-    facilitatorLinkHref: "/about",
+    facilitatorLinkHref: "/about/",
   },
 
   "songwriting-oct-2026": {
@@ -264,7 +264,7 @@ const allWorkshops: Record<string, Workshop> = {
       { label: "How much", value: "$195" },
     ],
     ctaLabel: "Book your place",
-    ctaHref: "/booking-oct-camp",
+    ctaHref: "/booking-oct-camp/",
     introParagraphs: [
       "There's a time to hum a tune in your bedroom. Then there's a time to bring it to life with a room full of other kids who love music just as much as you do.",
       "A 2025 University of Sydney report found 43% of young Australians feel lonely — and making friends through a shared passion, especially before high school, is one of the best ways to build real, lasting connection.",
@@ -287,7 +287,7 @@ const allWorkshops: Record<string, Workshop> = {
     facilitatorBio:
       "Running the show is Dave Sonntag — a multi-instrumentalist who's spent years on stages and in studios, and is dedicated to helping young people find their footing through music.",
     facilitatorLinkLabel: "More about Dave",
-    facilitatorLinkHref: "/about",
+    facilitatorLinkHref: "/about/",
     prerequisites:
       "While we prefer each participant has some prior interest in music, no experience is necessary — enthusiasm matters far more than skill. We don't focus on music theory; just a willingness to give things a go and play alongside others.",
     scholarshipNote:
@@ -343,7 +343,7 @@ const allWorkshops: Record<string, Workshop> = {
     facilitatorBio:
       "Running the show is Dave Sonntag — a multi-instrumentalist who's spent years on stages and in studios, and over a decade as a professional copywriter. He's also the author of the novel Broken Flags, published under the pseudonym James Sunday. Dave is dedicated to helping young people find their footing through music, and brings the same care to how the words on the page work.",
     facilitatorLinkLabel: "More about Dave",
-    facilitatorLinkHref: "/about",
+    facilitatorLinkHref: "/about/",
   },
 }
 

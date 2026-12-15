@@ -37,7 +37,7 @@ export default function UpcomingWorkshop() {
             <WorkshopCard
               key={workshop.slug}
               status="live"
-              href={`/workshops/${workshop.slug}`}
+              href={`/workshops/${workshop.slug}/`}
               title={workshop.title}
               blurb={workshop.teaser}
               whoFor={workshopWhoFor(workshop.slug)}

@@ -32,7 +32,7 @@ export default function Hero() {
             </p>
 
             <div className="mt-9 flex flex-wrap gap-4">
-              <Link to="/workshops" className="gn-btn-primary text-sm">
+              <Link to="/workshops/" className="gn-btn-primary text-sm">
                 See workshops &rarr;
               </Link>
             </div>

@@ -23,7 +23,7 @@ import facilitatorPhoto from "../assets/images/facilitator-dave.webp"
 const PAGE_TITLE = "School Holiday Music Camp Perth | Good Noise Project"
 const PAGE_DESCRIPTION =
   "Our school holiday music camp in Perth is for ages 13–17. A small group writes an original song and jams it out as a band. Some playing experience needed."
-const CANONICAL_PATH = "/school-holiday-music-camp-perth"
+const CANONICAL_PATH = "/school-holiday-music-camp-perth/"
 const summerJamPhoto = workshopCardPhotos["summer-holidays-2026-27"]
 
 const whatHappens: { bold: string; rest: string }[] = [
@@ -80,17 +80,17 @@ const faqs: { q: string; a: string; links?: { text: string; to: string }[] }[] =
   {
     q: "Where in Perth is it held?",
     a: "Venues change from program to program. Check our current programs for dates, venues and prices.",
-    links: [{ text: "Check our current programs", to: "/workshops" }],
+    links: [{ text: "Check our current programs", to: "/workshops/" }],
   },
   {
     q: "When do the programs run?",
     a: "We run programs during the WA school holidays. Check our current programs for dates, venues and prices.",
-    links: [{ text: "Check our current programs", to: "/workshops" }],
+    links: [{ text: "Check our current programs", to: "/workshops/" }],
   },
   {
     q: "How much does it cost?",
     a: "Prices change from program to program. Check our current programs for dates, venues and prices.",
-    links: [{ text: "Check our current programs", to: "/workshops" }],
+    links: [{ text: "Check our current programs", to: "/workshops/" }],
   },
   {
     q: "Does my teen need to already play an instrument?",
@@ -111,12 +111,12 @@ const faqs: { q: string; a: string; links?: { text: string; to: string }[] }[] =
   {
     q: "Is financial help available?",
     a: "Cost a barrier? Feel free to get in touch for a chat.",
-    links: [{ text: "Cost a barrier? Feel free to get in touch for a chat.", to: "/contact" }],
+    links: [{ text: "Cost a barrier? Feel free to get in touch for a chat.", to: "/contact/" }],
   },
   {
     q: "What if the dates don't work for us?",
     a: "Join the mailing list on our Stay in Touch page and we'll let you know as soon as the next program is announced.",
-    links: [{ text: "Stay in Touch page", to: "/stay-in-touch" }],
+    links: [{ text: "Stay in Touch page", to: "/stay-in-touch/" }],
   },
 ]
 
@@ -385,7 +385,7 @@ export default function SchoolHolidayMusicCamp() {
             1. https://www.sydney.edu.au/news-opinion/news/2025/08/04/more-than-40-percent-of-young-aussies-are-lonely-as-experts-call-for-national-loneliness-strategy.html
           </p>
           <Link
-            to="/for-parents"
+            to="/for-parents/"
             className="mt-6 inline-block font-semibold text-terracotta underline decoration-2 underline-offset-4 hover:text-white"
           >
             More about why Good Noise exists &rarr;
@@ -481,7 +481,7 @@ export default function SchoolHolidayMusicCamp() {
               </a>
             </div>
 
-            <Link to="/about" className="gn-btn-secondary mt-9 text-[13px]">
+            <Link to="/about/" className="gn-btn-secondary mt-9 text-[13px]">
               Read Dave's story &rarr;
             </Link>
           </div>
@@ -561,7 +561,7 @@ export default function SchoolHolidayMusicCamp() {
       <section className="bg-[var(--gn-pink)]">
         <div className="mx-auto max-w-[1400px] px-5 py-12 text-center md:px-10 md:py-16">
           <div className="mt-5">
-            <Link to="/stay-in-touch" className="gn-btn-secondary text-[13px] text-ink">
+            <Link to="/stay-in-touch/" className="gn-btn-secondary text-[13px] text-ink">
               Get notified about future workshops &rarr;
             </Link>
           </div>

@@ -9,7 +9,7 @@ const PAGE_DESCRIPTION = "Enquire about a Good Noise Project after-school music 
 
 export default function AfterSchoolContact() {
   useEffect(() => {
-    setLandingPageMeta(PAGE_TITLE, PAGE_DESCRIPTION, { canonicalPath: "/after-school-programs/contact" })
+    setLandingPageMeta(PAGE_TITLE, PAGE_DESCRIPTION, { canonicalPath: "/after-school-programs/contact/" })
   }, [])
 
   return (

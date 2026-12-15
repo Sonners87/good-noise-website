@@ -15,22 +15,22 @@ type NavDropdown = { label: string; items: NavLink[] }
 const programsMenu: NavDropdown = {
   label: "Programs",
   items: [
-    { label: "School Holiday Programs", href: "/workshops" },
-    { label: "After-School Programs", href: "/after-school-programs" },
+    { label: "School Holiday Programs", href: "/workshops/" },
+    { label: "After-School Programs", href: "/after-school-programs/" },
   ],
 }
 const leftLinks: NavLink[] = [
-  { label: "For Organisations", href: "/after-school-programs" },
-  { label: "For Parents", href: "/for-parents" },
+  { label: "For Organisations", href: "/after-school-programs/" },
+  { label: "For Parents", href: "/for-parents/" },
 ]
 const aboutMenu: NavDropdown = {
   label: "About",
   items: [
-    { label: "Meet Dave", href: "/about" },
-    { label: "About the Project", href: "/about-the-project" },
+    { label: "Meet Dave", href: "/about/" },
+    { label: "About the Project", href: "/about-the-project/" },
   ],
 }
-const contactLink: NavLink = { label: "Contact", href: "/contact" }
+const contactLink: NavLink = { label: "Contact", href: "/contact/" }
 
 // Every page put the nav on an ink/forest section until the participant
 // workshop pages moved to an --gn-acid hero. White nav links and a cream
@@ -90,8 +90,8 @@ export default function Header({ tone = "onDark" }: { tone?: HeaderTone } = {}) 
       ? "Register Interest"
       : "Book Now"
   const ctaHref = upcoming.soldOut
-    ? "/stay-in-touch"
-    : `/workshops/${upcomingWorkshopSlug}`
+    ? "/stay-in-touch/"
+    : `/workshops/${upcomingWorkshopSlug}/`
 
   const navColour =
     tone === "onLight"

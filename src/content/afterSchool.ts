@@ -6,8 +6,8 @@ export const INFO_PACK_LABEL = "Request the info pack"
 // TODO(info-pack): the info pack PDF (copy file Part C) doesn't exist yet.
 // Until it does, this goes to the request form page. When the PDF is published,
 // point this at it and change the label to "Download the info pack".
-export const INFO_PACK_HREF = "/after-school-programs/request"
-export const ASK_HREF = "/after-school-programs/contact"
+export const INFO_PACK_HREF = "/after-school-programs/request/"
+export const ASK_HREF = "/after-school-programs/contact/"
 
 export const hero = {
   eyebrow: "After-school programs",
@@ -128,7 +128,7 @@ export const safetySummary = {
     "Photos, video and recordings only with consent",
   ],
   linkLabel: "See all our safety and paperwork",
-  linkHref: "/after-school-programs/safety",
+  linkHref: "/after-school-programs/safety/",
 }
 
 export const meetDave = {
@@ -198,12 +198,12 @@ export const safetyPage = {
   heading: "The paperwork, sorted",
   intro: "Before your first session you'll have everything you need to say yes.",
   ticks: [
-    { text: "Child Safety Policy, following the National Principles for Child Safe Organisations", href: "/child-safety-policy" },
+    { text: "Child Safety Policy, following the National Principles for Child Safe Organisations", href: "/child-safety-policy/" },
     { text: "Everyone working with participants holds a current WA Working with Children Check" },
     { text: "$30 million public liability and $5 million professional liability insurance" },
     { text: "SafeTALK (suicide alertness) trained" },
-    { text: "Photos, video and recordings only with consent, and young people get their own say", href: "/photography-policy" },
-    { text: "Songs belong to the young people who wrote them", href: "/photography-policy#who-owns-the-songs" },
+    { text: "Photos, video and recordings only with consent, and young people get their own say", href: "/photography-policy/" },
+    { text: "Songs belong to the young people who wrote them", href: "/photography-policy/#who-owns-the-songs" },
     { text: "Mentoring and small-group work happens in open, visible spaces" },
     {
       text: "A clear referral pathway: if a young person raises something worrying, we pass it straight to your nominated wellbeing contact or youth officer, as set out in our Child Safety Policy",
@@ -212,8 +212,8 @@ export const safetyPage = {
   ],
   onRequest: "Certificate of currency, risk assessment and emergency plan available on request.",
   links: [
-    { label: "Child Safety Policy", href: "/child-safety-policy" },
-    { label: "Photography, Filming and Recording Policy", href: "/photography-policy" },
-    { label: "Privacy Collection Notice", href: "/privacy" },
+    { label: "Child Safety Policy", href: "/child-safety-policy/" },
+    { label: "Photography, Filming and Recording Policy", href: "/photography-policy/" },
+    { label: "Privacy Collection Notice", href: "/privacy/" },
   ],
 }

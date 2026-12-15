@@ -23,7 +23,7 @@ export default function StayInLoop({ source }: { source: string }) {
           />
 
           <Link
-            to="/stay-in-touch"
+            to="/stay-in-touch/"
             className="font-body font-semibold text-sm text-ink/60 underline decoration-2 underline-offset-4 hover:text-terracotta"
           >
             Learn more &rarr;
