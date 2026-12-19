@@ -37,7 +37,7 @@ const programs = [
     venue: "Cockburn Youth Centre",
     dates: "Mon 11 – Wed 13 Jan 2027",
     length: "3 days",
-    line: "Two days writing, day three recording it track by track.",
+    line: "Make new music and new mates with 3 days of songwriting, jamming and recording.",
     href: `${HUB_PATH}/cockburn/`,
     blue: true,
     soldOut: Boolean(cockburn.soldOut),
