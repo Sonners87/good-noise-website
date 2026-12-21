@@ -134,6 +134,34 @@ type CampSignupFormProps = {
 // checkboxes did — via native HTML `required`, not custom JS logic. The
 // support-needs screen is the only thing that diverts the flow instead of
 // blocking it.
+// Families Dave has already spoken to, who can go on to payment despite
+// flagging support needs. Cockburn only. Stored as SHA-256 hashes of the
+// lowercased email because this repo is public. Remove once they've paid.
+const PRE_APPROVED_FORM = "january-2027-signup-cockburn"
+const PRE_APPROVED_EMAIL_HASHES = [
+  "db8e7d2cce98ec1129cc151408317644fdb94b61a8b519d1d41ab818e6d21e5e",
+]
+
+async function sha256Hex(text: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text))
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("")
+}
+
+// True only when either email field is pre-approved and every coping score is
+// 5 or higher. Any error means false, so the booking is held as usual.
+async function isPreApproved(formData: FormData): Promise<boolean> {
+  try {
+    if (!copingQuestions.every((q) => Number(formData.get(q.name)) >= 5)) return false
+    for (const field of ["email", "musicianEmail"]) {
+      const email = String(formData.get(field) ?? "").trim().toLowerCase()
+      if (PRE_APPROVED_EMAIL_HASHES.includes(await sha256Hex(email))) return true
+    }
+    return false
+  } catch {
+    return false
+  }
+}
+
 // One-glance summary for the support-needs flag email: each score, which
 // ones are under 5, and the autism level the parent chose.
 function copingSummary(formData: FormData): Record<string, string> {
@@ -199,6 +227,11 @@ export default function CampSignupForm({
     try {
       await submitNetlifyFormFields(fields)
 
+      const preApproved =
+        supportNeeds === "yes" &&
+        formName === PRE_APPROVED_FORM &&
+        (await isPreApproved(formData))
+
       if (supportNeeds === "yes") {
         // Separate Netlify form/submission (rather than a flag on the main
         // one) so a distinct email notification can be configured for it in
@@ -215,7 +248,13 @@ export default function CampSignupForm({
           phone: String(formData.get("phone") ?? ""),
           details: String(formData.get("supportNeedsDetails") ?? ""),
           ...(copingChecklist ? copingSummary(formData) : {}),
+          ...(preApproved
+            ? { copingLowScores: "None under 5. Pre-approved, sent to payment" }
+            : {}),
         })
+      }
+
+      if (supportNeeds === "yes" && !preApproved) {
         setFlagged(true)
         setSubmitting(false)
       } else {
