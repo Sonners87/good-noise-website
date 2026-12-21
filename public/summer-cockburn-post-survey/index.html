@@ -625,12 +625,6 @@ button[type="submit"]:disabled{opacity:.65;cursor:progress}
 
     </form>
 
-    <section class="thanks" id="thanks" hidden tabindex="-1" aria-live="polite">
-      <h2>Thanks for the honest feedback!</h2>
-      <p>It genuinely helps make the next program better.</p>
-      <p>Have questions for me? Just reach out to <a href="mailto:dave@goodnoiseproject.com.au">dave@goodnoiseproject.com.au</a>.</p>
-      <p class="sign">Cheers!</p>
-    </section>
 
   </div>
   <p class="footer">Good Noise Project &middot; Perth, WA</p>
@@ -641,8 +635,7 @@ button[type="submit"]:disabled{opacity:.65;cursor:progress}
   "use strict";
 
   const form = document.getElementById("survey");
-  const thanks = document.getElementById("thanks");
-  const intro = document.getElementById("intro");
+  const THANKS_URL = "/summer-cockburn-post-survey/thanks/";
   const submitBtn = document.getElementById("submitBtn");
   const formError = document.getElementById("formError");
 
@@ -795,11 +788,7 @@ button[type="submit"]:disabled{opacity:.65;cursor:progress}
         body: new URLSearchParams(buildFields()).toString()
       });
       if (!response.ok) throw new Error("Netlify form submission failed: " + response.status);
-      form.hidden = true;
-      intro.hidden = true;
-      thanks.hidden = false;
-      thanks.focus();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.location.assign(THANKS_URL);
     } catch (error) {
       console.error(error);
       submitBtn.disabled = false;

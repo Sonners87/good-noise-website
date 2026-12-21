@@ -20,6 +20,7 @@
   --paper-soft:#EEE3BE;
   --acid:#FF4A00;
   --muted:#5C5847;
+  --error:#96200F;
   --line:#14120F26;           /* ink at 15% — hairlines */
 
   --font-display:'Anton', Impact, sans-serif;
@@ -220,6 +221,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:.8}
   cursor:pointer;
 }
 .opt input:checked{background:var(--ink);box-shadow:inset 0 0 0 4px #fff}
+.opt input[type="checkbox"]{border-radius:0}
 
 /* revealed "something else" */
 .reveal{margin-top:10px;padding-left:14px;border-left:4px solid var(--acid)}
@@ -254,11 +256,11 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:.8}
 .err{
   margin:10px 0 0;
   padding-left:10px;
-  border-left:4px solid var(--acid);
+  border-left:4px solid var(--error);
   font-size:.9375rem;
   font-weight:700;
 }
-.q.has-error input[type="text"]{border-color:var(--acid);border-width:3px}
+.q.has-error input[type="text"]{border-color:var(--error);border-width:3px}
 
 /* submit: .gn-btn-primary + .gn-btn-acid-on-ink */
 .actions{margin-top:30px}
@@ -384,7 +386,7 @@ button[type="submit"]:disabled{opacity:.65;cursor:progress}
   text-transform:uppercase;
   color:var(--muted);
 }
-.q.has-error .scale .opt{border-color:var(--acid);border-width:3px}
+.q.has-error .scale .opt,.q.has-error .opts .opt{border-color:var(--error);border-width:3px}
 
 @media (min-width:560px){
   .scale{grid-template-columns:repeat(11, minmax(0, 1fr));gap:5px}
@@ -409,7 +411,7 @@ button[type="submit"]:disabled{opacity:.65;cursor:progress}
   <div class="frame">
 
     <div class="note" id="intro">
-      <p class="lead">This is completely anonymous. Be brutally honest, because it helps us make the program better! It&rsquo;ll take about 2 minutes.</p>
+      <p class="lead">We don&rsquo;t ask for your name, so please be honest. It helps us make the program better and takes about 3 minutes. We may share comments, without names, with parents, schools and councils.</p>
     </div>
 
     <form id="survey" name="summer-north-perth-post-survey" data-netlify="true" novalidate>
@@ -455,75 +457,152 @@ button[type="submit"]:disabled{opacity:.65;cursor:progress}
         <p class="err" id="recommendScore-err" hidden></p>
       </fieldset>
 
+
       <!-- 3 -->
-      <div class="q">
-        <label class="q-label" for="scoreReason"><span class="q-num">3</span>Why that number?</label>
-        <div class="field">
-          <input type="text" id="scoreReason" name="scoreReason" placeholder="I gave it this score because...">
+      <fieldset class="q" aria-describedby="feltConnected-err">
+        <legend><span class="q-num">3</span>I felt more connected with other people here.</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="feltConnected" value="Not really" id="feltConnected-1" required aria-required="true"><span>Not really</span></label>
+          <label class="opt"><input type="radio" name="feltConnected" value="A little" id="feltConnected-2"><span>A little</span></label>
+          <label class="opt"><input type="radio" name="feltConnected" value="Quite a bit" id="feltConnected-3"><span>Quite a bit</span></label>
+          <label class="opt"><input type="radio" name="feltConnected" value="A lot" id="feltConnected-4"><span>A lot</span></label>
         </div>
-      </div>
+        <p class="err" id="feltConnected-err" hidden></p>
+      </fieldset>
 
       <!-- 4 -->
-      <div class="q">
-        <label class="q-label" for="bestMoment"><span class="q-num">4</span>Which moment or activity was the best, and what made it the best?</label>
-        <div class="field">
-          <textarea id="bestMoment" name="bestMoment" rows="5" placeholder="The best part was... because..."></textarea>
+      <fieldset class="q" aria-describedby="moreConfident-err">
+        <legend><span class="q-num">4</span>I feel more confident making my own music.</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="moreConfident" value="Not really" id="moreConfident-1" required aria-required="true"><span>Not really</span></label>
+          <label class="opt"><input type="radio" name="moreConfident" value="A little" id="moreConfident-2"><span>A little</span></label>
+          <label class="opt"><input type="radio" name="moreConfident" value="Quite a bit" id="moreConfident-3"><span>Quite a bit</span></label>
+          <label class="opt"><input type="radio" name="moreConfident" value="A lot" id="moreConfident-4"><span>A lot</span></label>
         </div>
-      </div>
+        <p class="err" id="moreConfident-err" hidden></p>
+      </fieldset>
 
       <!-- 5 -->
-      <div class="q">
-        <label class="q-label" for="cutOrChange"><span class="q-num">5</span>Which ONE activity or moment would you cut or change the most, and why?</label>
-        <div class="field">
-          <input type="text" id="cutOrChange" name="cutOrChange" placeholder="I'd change... because...">
+      <fieldset class="q" aria-describedby="feltInvolved-err">
+        <legend><span class="q-num">5</span>I felt involved and had something to do.</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="feltInvolved" value="Not really" id="feltInvolved-1" required aria-required="true"><span>Not really</span></label>
+          <label class="opt"><input type="radio" name="feltInvolved" value="A little" id="feltInvolved-2"><span>A little</span></label>
+          <label class="opt"><input type="radio" name="feltInvolved" value="Quite a bit" id="feltInvolved-3"><span>Quite a bit</span></label>
+          <label class="opt"><input type="radio" name="feltInvolved" value="A lot" id="feltInvolved-4"><span>A lot</span></label>
         </div>
-      </div>
+        <p class="err" id="feltInvolved-err" hidden></p>
+      </fieldset>
 
       <!-- 6 -->
+      <fieldset class="q" aria-describedby="ideasHeard-err">
+        <legend><span class="q-num">6</span>My ideas were listened to.</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="ideasHeard" value="Not really" id="ideasHeard-1" required aria-required="true"><span>Not really</span></label>
+          <label class="opt"><input type="radio" name="ideasHeard" value="A little" id="ideasHeard-2"><span>A little</span></label>
+          <label class="opt"><input type="radio" name="ideasHeard" value="Quite a bit" id="ideasHeard-3"><span>Quite a bit</span></label>
+          <label class="opt"><input type="radio" name="ideasHeard" value="A lot" id="ideasHeard-4"><span>A lot</span></label>
+        </div>
+        <p class="err" id="ideasHeard-err" hidden></p>
+      </fieldset>
+
+      <!-- 7 -->
+      <fieldset class="q">
+        <legend><span class="q-num">7</span>Before this program, had you ever made an original song with other people?</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="madeSongBefore" value="Yes" id="madeSongBefore-1"><span>Yes</span></label>
+          <label class="opt"><input type="radio" name="madeSongBefore" value="No" id="madeSongBefore-2"><span>No</span></label>
+        </div>
+      </fieldset>
+
+      <!-- 8 -->
+      <fieldset class="q">
+        <legend><span class="q-num">8</span>Which of these do you think you&rsquo;ll use for your own songs? <span class="soft">(tick any)</span></legend>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="willUse" value="Recording ideas on my phone" id="willUse-1"><span>Recording ideas on my phone</span></label>
+          <label class="opt"><input type="checkbox" name="willUse" value="Free-writing to find lyrics" id="willUse-2"><span>Free-writing to find lyrics</span></label>
+          <label class="opt"><input type="checkbox" name="willUse" value="Starting with a theme or feeling" id="willUse-3"><span>Starting with a theme or feeling</span></label>
+          <label class="opt"><input type="checkbox" name="willUse" value="Choosing chords by the mood they give" id="willUse-4"><span>Choosing chords by the mood they give</span></label>
+          <label class="opt"><input type="checkbox" name="willUse" value="Making the chorus lift" id="willUse-5"><span>Making the chorus lift</span></label>
+          <label class="opt"><input type="checkbox" name="willUse" value="Recording in layers" id="willUse-6"><span>Recording in layers</span></label>
+          <label class="opt"><input type="checkbox" name="willUse" value="None of these yet" id="willUse-7"><span>None of these yet</span></label>
+        </div>
+      </fieldset>
+
+      <!-- 9 -->
+      <fieldset class="q">
+        <legend><span class="q-num">9</span>How likely are you to write or record something of your own in the next month?</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="makeNextMonth" value="Not likely" id="makeNextMonth-1"><span>Not likely</span></label>
+          <label class="opt"><input type="radio" name="makeNextMonth" value="Maybe" id="makeNextMonth-2"><span>Maybe</span></label>
+          <label class="opt"><input type="radio" name="makeNextMonth" value="Likely" id="makeNextMonth-3"><span>Likely</span></label>
+          <label class="opt"><input type="radio" name="makeNextMonth" value="Definitely" id="makeNextMonth-4"><span>Definitely</span></label>
+        </div>
+      </fieldset>
+
+      <!-- 10 -->
+      <fieldset class="q">
+        <legend><span class="q-num">10</span>The group size was:</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="groupSize" value="Too small" id="groupSize-1"><span>Too small</span></label>
+          <label class="opt"><input type="radio" name="groupSize" value="About right" id="groupSize-2"><span>About right</span></label>
+          <label class="opt"><input type="radio" name="groupSize" value="Too big" id="groupSize-3"><span>Too big</span></label>
+        </div>
+      </fieldset>
+
+      <!-- 11 -->
       <div class="q">
-        <label class="q-label" for="makeBetter"><span class="q-num">6</span>What would make the program better?</label>
+        <label class="q-label" for="bestPart"><span class="q-num">11</span>What was the best part, and why?</label>
         <div class="field">
-          <input type="text" id="makeBetter" name="makeBetter">
+          <textarea id="bestPart" name="bestPart" rows="5"></textarea>
         </div>
       </div>
 
-      <!-- 7 -->
+      <!-- 12 -->
       <div class="q">
-        <label class="q-label" for="hopedToDo"><span class="q-num">7</span>Something I hoped to do but didn&rsquo;t get to was&hellip;</label>
+        <label class="q-label" for="cutOrChange"><span class="q-num">12</span>What&rsquo;s one thing you&rsquo;d cut or change, and why?</label>
+        <div class="field">
+          <input type="text" id="cutOrChange" name="cutOrChange">
+        </div>
+      </div>
+
+      <!-- 13 -->
+      <div class="q">
+        <label class="q-label" for="hopedToDo"><span class="q-num">13</span>Was there anything you hoped to do but didn&rsquo;t get to?</label>
         <div class="field">
           <input type="text" id="hopedToDo" name="hopedToDo">
         </div>
       </div>
 
-      <!-- 8 -->
+      <!-- 14 -->
       <div class="q">
-        <label class="q-label" for="changeOneThing"><span class="q-num">8</span>If you could change one thing about the program, what would it be?</label>
+        <label class="q-label" for="tellAFriend"><span class="q-num">14</span>What would you tell a friend about this program?</label>
         <div class="field">
-          <input type="text" id="changeOneThing" name="changeOneThing">
+          <input type="text" id="tellAFriend" name="tellAFriend">
         </div>
       </div>
 
-      <!-- 9 -->
-      <fieldset class="q" aria-describedby="comeBack-err">
-        <legend><span class="q-num">9</span>Would you come back and do it again?</legend>
+      <!-- 15 -->
+      <fieldset class="q">
+        <legend><span class="q-num">15</span>Would you come back?</legend>
         <div class="opts">
-          <label class="opt"><input type="radio" name="comeBack" value="Definitely" id="back-1" required aria-required="true"><span>Definitely</span></label>
-          <label class="opt"><input type="radio" name="comeBack" value="Probably" id="back-2"><span>Probably</span></label>
-          <label class="opt"><input type="radio" name="comeBack" value="Not sure" id="back-3"><span>Not sure</span></label>
-          <label class="opt"><input type="radio" name="comeBack" value="Probably not" id="back-4"><span>Probably not</span></label>
+          <label class="opt"><input type="radio" name="comeBack" value="Definitely" id="comeBack-1"><span>Definitely</span></label>
+          <label class="opt"><input type="radio" name="comeBack" value="Probably" id="comeBack-2"><span>Probably</span></label>
+          <label class="opt"><input type="radio" name="comeBack" value="Not sure" id="comeBack-3"><span>Not sure</span></label>
+          <label class="opt"><input type="radio" name="comeBack" value="Probably not" id="comeBack-4"><span>Probably not</span></label>
         </div>
-        <p class="err" id="comeBack-err" hidden></p>
       </fieldset>
 
-      <!-- 10 -->
+      <!-- 16 -->
       <fieldset class="q">
-        <legend><span class="q-num">10</span>If this continued, what format would suit you best?</legend>
+        <legend><span class="q-num">16</span>What format would suit you best?</legend>
         <div class="opts">
-          <label class="opt"><input type="radio" name="format" value="Weekly after-school sessions" id="fmt-1"><span>Weekly after-school sessions</span></label>
-          <label class="opt"><input type="radio" name="format" value="School holidays (two days)" id="fmt-2"><span>School holidays (two days)</span></label>
-          <label class="opt"><input type="radio" name="format" value="School holidays (one day)" id="fmt-5"><span>School holidays (one day)</span></label>
-          <label class="opt"><input type="radio" name="format" value="One-off weekend workshops" id="fmt-3"><span>One-off weekend workshops</span></label>
-          <label class="opt"><input type="radio" name="format" value="Other" id="fmt-4" data-reveal="format-other"><span>Other</span></label>
+          <label class="opt"><input type="radio" name="format" value="Weekly after school" id="format-1"><span>Weekly after school</span></label>
+          <label class="opt"><input type="radio" name="format" value="Holidays, one day" id="format-2"><span>Holidays, one day</span></label>
+          <label class="opt"><input type="radio" name="format" value="Holidays, two days" id="format-3"><span>Holidays, two days</span></label>
+          <label class="opt"><input type="radio" name="format" value="Holidays, three days" id="format-4"><span>Holidays, three days</span></label>
+          <label class="opt"><input type="radio" name="format" value="Weekend one-off" id="format-5"><span>Weekend one-off</span></label>
+          <label class="opt"><input type="radio" name="format" value="Other" id="format-6" data-reveal="format-other"><span>Other</span></label>
         </div>
         <div class="reveal" id="format-other" hidden>
           <label for="formatOther">Tell me more</label>
@@ -531,9 +610,9 @@ button[type="submit"]:disabled{opacity:.65;cursor:progress}
         </div>
       </fieldset>
 
-      <!-- 11 -->
+      <!-- 17 -->
       <div class="q">
-        <label class="q-label" for="anythingElse"><span class="q-num">11</span>Anything else? <span class="soft">(optional)</span></label>
+        <label class="q-label" for="anythingElse"><span class="q-num">17</span>Anything else? <span class="soft">(optional)</span></label>
         <div class="field">
           <textarea id="anythingElse" name="anythingElse" rows="5"></textarea>
         </div>
@@ -546,12 +625,6 @@ button[type="submit"]:disabled{opacity:.65;cursor:progress}
 
     </form>
 
-    <section class="thanks" id="thanks" hidden tabindex="-1" aria-live="polite">
-      <h2>Thanks for the honest feedback!</h2>
-      <p>It genuinely helps make the next program better.</p>
-      <p>Have questions for me? Just reach out to <a href="mailto:dave@goodnoiseproject.com.au">dave@goodnoiseproject.com.au</a>.</p>
-      <p class="sign">Cheers!</p>
-    </section>
 
   </div>
   <p class="footer">Good Noise Project &middot; Perth, WA</p>
@@ -562,8 +635,7 @@ button[type="submit"]:disabled{opacity:.65;cursor:progress}
   "use strict";
 
   const form = document.getElementById("survey");
-  const thanks = document.getElementById("thanks");
-  const intro = document.getElementById("intro");
+  const THANKS_URL = "/summer-north-perth-post-survey/thanks/";
   const submitBtn = document.getElementById("submitBtn");
   const formError = document.getElementById("formError");
 
@@ -571,7 +643,10 @@ button[type="submit"]:disabled{opacity:.65;cursor:progress}
   const REQUIRED = {
     overallRating: "Pick a number from 0 to 10.",
     recommendScore: "Pick a number from 0 to 10.",
-    comeBack: "Pick the one that fits best."
+    feltConnected: "Pick the one that fits best.",
+    moreConfident: "Pick the one that fits best.",
+    feltInvolved: "Pick the one that fits best.",
+    ideasHeard: "Pick the one that fits best."
   };
 
   /* ---- checked-state styling (fallback for browsers without :has) ---- */
@@ -592,6 +667,21 @@ button[type="submit"]:disabled{opacity:.65;cursor:progress}
       paintGroup(input);
       toggleReveal(input);
       if (REQUIRED[input.name]) hideError(input.name + "-err");
+    });
+  });
+
+  /* "None of these yet" and the other ticks cancel each other out */
+  const ticks = form.querySelectorAll('input[name="willUse"]');
+  ticks.forEach(function (input) {
+    input.addEventListener("change", function () {
+      if (!input.checked) return;
+      const isNone = input.value === "None of these yet";
+      ticks.forEach(function (other) {
+        if (other !== input && (isNone || other.value === "None of these yet")) {
+          other.checked = false;
+          paintRow(other);
+        }
+      });
     });
   });
 
@@ -654,12 +744,18 @@ button[type="submit"]:disabled{opacity:.65;cursor:progress}
       "form-name": "summer-north-perth-post-survey",
       overallRating: text("overallRating"),
       recommendScore: text("recommendScore"),
-      scoreReason: text("scoreReason"),
-      bestMoment: text("bestMoment"),
+      feltConnected: text("feltConnected"),
+      moreConfident: text("moreConfident"),
+      feltInvolved: text("feltInvolved"),
+      ideasHeard: text("ideasHeard"),
+      madeSongBefore: text("madeSongBefore"),
+      willUse: data.getAll("willUse").join("; "),
+      makeNextMonth: text("makeNextMonth"),
+      groupSize: text("groupSize"),
+      bestPart: text("bestPart"),
       cutOrChange: text("cutOrChange"),
-      makeBetter: text("makeBetter"),
       hopedToDo: text("hopedToDo"),
-      changeOneThing: text("changeOneThing"),
+      tellAFriend: text("tellAFriend"),
       comeBack: text("comeBack"),
       format: format,
       formatOther: format === "Other" ? text("formatOther") : "",
@@ -692,11 +788,7 @@ button[type="submit"]:disabled{opacity:.65;cursor:progress}
         body: new URLSearchParams(buildFields()).toString()
       });
       if (!response.ok) throw new Error("Netlify form submission failed: " + response.status);
-      form.hidden = true;
-      intro.hidden = true;
-      thanks.hidden = false;
-      thanks.focus();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.location.assign(THANKS_URL);
     } catch (error) {
       console.error(error);
       submitBtn.disabled = false;
