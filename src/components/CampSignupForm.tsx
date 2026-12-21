@@ -134,10 +134,15 @@ type CampSignupFormProps = {
 // checkboxes did — via native HTML `required`, not custom JS logic. The
 // support-needs screen is the only thing that diverts the flow instead of
 // blocking it.
+const COCKBURN_FORM = "january-2027-signup-cockburn"
+
+// Cockburn bookings need the musician to be at least 12 and a half on the first
+// day (11 Jan 2027), so anyone born after this date can't submit the form.
+const COCKBURN_LATEST_BIRTHDAY = "2014-07-11"
+
 // Families Dave has already spoken to, who can go on to payment despite
 // flagging support needs. Cockburn only. Stored as SHA-256 hashes of the
 // lowercased email because this repo is public. Remove once they've paid.
-const PRE_APPROVED_FORM = "january-2027-signup-cockburn"
 const PRE_APPROVED_EMAIL_HASHES = [
   "db8e7d2cce98ec1129cc151408317644fdb94b61a8b519d1d41ab818e6d21e5e",
 ]
@@ -211,8 +216,16 @@ export default function CampSignupForm({
 
   const [flagged, setFlagged] = useState(false)
 
+  const [birthday, setBirthday] = useState("")
+  const tooYoung = formName === COCKBURN_FORM && birthday > COCKBURN_LATEST_BIRTHDAY
+
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    // Stop before anything is sent, and take them to the explanation.
+    if (tooYoung) {
+      e.currentTarget.querySelector<HTMLInputElement>('input[name="birthday"]')?.focus()
+      return
+    }
     setError(false)
     setSubmitting(true)
 
@@ -229,7 +242,7 @@ export default function CampSignupForm({
 
       const preApproved =
         supportNeeds === "yes" &&
-        formName === PRE_APPROVED_FORM &&
+        formName === COCKBURN_FORM &&
         (await isPreApproved(formData))
 
       if (supportNeeds === "yes") {
@@ -338,8 +351,23 @@ export default function CampSignupForm({
             name="birthday"
             autoComplete="bday"
             className={inputClass}
+            value={birthday}
+            onChange={(e) => setBirthday(e.target.value)}
           />
         </label>
+
+        {tooYoung && (
+          <p role="alert" className="border-2 border-terracotta bg-terracotta/10 p-4 text-sm leading-relaxed text-ink">
+            Thanks so much for your interest! This program is designed for ages
+            13–17, so we can't take this booking online. We'd still love to hear
+            from you: call Dave on{" "}
+            <a href="tel:0413626240" className={linkClass}>0413 626 240</a> or email{" "}
+            <a href="mailto:dave@goodnoiseproject.com.au" className={linkClass}>
+              dave@goodnoiseproject.com.au
+            </a>{" "}
+            to see if it's a good fit for your child.
+          </p>
+        )}
 
         <label className="flex flex-col gap-2">
           <span className={labelClass}>Address</span>
