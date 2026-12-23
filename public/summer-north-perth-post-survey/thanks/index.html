@@ -398,10 +398,12 @@ button[type="submit"]:disabled{opacity:.65;cursor:progress}
 .file-meta{margin-top:14px;font-family:var(--font-util);font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .song{display:flex;align-items:center;gap:18px;margin:6px 0 4px}
 .song-info{flex:1 1 0;min-width:0}
-.song-cover{flex:0 0 auto;width:min(42%,230px);height:auto;border:2.5px solid var(--ink);box-shadow:5px 5px 0 0 var(--ink)}
+.song-art{flex:0 0 auto;width:min(42%,230px)}
+.song-cover{display:block;width:100%;height:auto;border:2.5px solid var(--ink);box-shadow:5px 5px 0 0 var(--ink)}
 .thanks .song-title{margin:0;font-family:var(--font-display);font-size:clamp(1.5rem,6.5vw,2.1rem);line-height:1.05}
 .thanks .song-sub{margin:4px 0 16px;font-weight:700;font-size:1.0625rem}
 .btn-soon{width:100%;min-height:56px;padding:12px 14px;font-family:var(--font-util);font-weight:700;font-size:1rem;letter-spacing:.03em;text-transform:uppercase;color:var(--ink);background:var(--acid);border:2.5px solid var(--ink);border-radius:0;box-shadow:5px 5px 0 0 var(--ink);opacity:.6;cursor:not-allowed}
+.art-dl{display:block;margin-top:14px;font-family:var(--font-util);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
 </style>
 </head>
 
@@ -429,7 +431,10 @@ button[type="submit"]:disabled{opacity:.65;cursor:progress}
           <button type="button" class="btn-soon" disabled aria-disabled="true">Download song</button>
           <p class="file-meta">Your song&rsquo;s coming soon</p>
         </div>
-        <img class="song-cover" src="death-by-fluffy-bunnies-cover.jpg" alt="Cover art for Death by Fluffy Bunnies, This, That and the Other: the band in black and white on a black and orange poster" width="640" height="640">
+        <div class="song-art">
+          <img class="song-cover" src="death-by-fluffy-bunnies-cover.jpg" alt="Cover art for Death by Fluffy Bunnies, This, That and the Other: the band in black and white on a black and orange poster" width="640" height="640">
+          <a class="art-dl" href="death-by-fluffy-bunnies-this-that-and-the-other-cover.jpg" download="Death by Fluffy Bunnies - This, That and the Other (cover).jpg">Download cover art</a>
+        </div>
       </div>
       <p class="sign">Cheers!</p>
     </section>
