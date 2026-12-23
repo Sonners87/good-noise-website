@@ -396,6 +396,12 @@ button[type="submit"]:disabled{opacity:.65;cursor:progress}
 }
 .coming-soon{display:inline-block;margin:6px 0 0;padding:14px 22px;border:2.5px dashed var(--ink);background:#fff;font-family:var(--font-display);font-size:clamp(1.6rem,7vw,2.2rem);line-height:1.1}
 .file-meta{margin-top:14px;font-family:var(--font-util);font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.song{display:flex;align-items:center;gap:18px;margin:6px 0 4px}
+.song-info{flex:1 1 0;min-width:0}
+.song-cover{flex:0 0 auto;width:min(42%,230px);height:auto;border:2.5px solid var(--ink);box-shadow:5px 5px 0 0 var(--ink)}
+.thanks .song-title{margin:0;font-family:var(--font-display);font-size:clamp(1.5rem,6.5vw,2.1rem);line-height:1.05}
+.thanks .song-sub{margin:4px 0 16px;font-weight:700;font-size:1.0625rem}
+.btn-soon{width:100%;min-height:56px;padding:12px 14px;font-family:var(--font-util);font-weight:700;font-size:1rem;letter-spacing:.03em;text-transform:uppercase;color:var(--ink);background:var(--acid);border:2.5px solid var(--ink);border-radius:0;box-shadow:5px 5px 0 0 var(--ink);opacity:.6;cursor:not-allowed}
 </style>
 </head>
 
@@ -415,8 +421,16 @@ button[type="submit"]:disabled{opacity:.65;cursor:progress}
     <section class="thanks" id="thanks">
       <h2>Thanks so much for participating!</h2>
       <p>This is where you&rsquo;ll find the song you created from scratch.</p>
-      <p class="coming-soon">Your song&rsquo;s coming soon</p>
-      <p class="file-meta">Check back here soon. The download button will appear on this page.</p>
+      <div class="song">
+        <div class="song-info">
+          <p class="song-title">Death by Fluffy Bunnies</p>
+          <p class="song-sub">This, That and the Other</p>
+          <!-- Placeholder: swap for <a class="btn" href="/audio/....mp3" download="...mp3"> once the song is ready -->
+          <button type="button" class="btn-soon" disabled aria-disabled="true">Download song</button>
+          <p class="file-meta">Your song&rsquo;s coming soon</p>
+        </div>
+        <img class="song-cover" src="death-by-fluffy-bunnies-cover.jpg" alt="Cover art for Death by Fluffy Bunnies, This, That and the Other: the band in black and white on a black and orange poster" width="640" height="640">
+      </div>
       <p class="sign">Cheers!</p>
     </section>
 
