@@ -144,7 +144,7 @@ const COCKBURN_LATEST_BIRTHDAY = "2014-07-11"
 // flagging support needs. Cockburn only. Stored as SHA-256 hashes of the
 // lowercased email because this repo is public. Remove once they've paid.
 const PRE_APPROVED_EMAIL_HASHES = [
-  "db8e7d2cce98ec1129cc151408317644fdb94b61a8b519d1d41ab818e6d21e5e",
+  "86864f1bcb7804d7281ef859ccf686b3f9f6a7795331eae82a3e676f759808ea",
 ]
 
 async function sha256Hex(text: string): Promise<string> {
@@ -152,11 +152,10 @@ async function sha256Hex(text: string): Promise<string> {
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("")
 }
 
-// True only when either email field is pre-approved and every coping score is
-// 5 or higher. Any error means false, so the booking is held as usual.
+// True when either email field is pre-approved, whatever the coping scores.
+// Any error means false, so the booking is held as usual.
 async function isPreApproved(formData: FormData): Promise<boolean> {
   try {
-    if (!copingQuestions.every((q) => Number(formData.get(q.name)) >= 5)) return false
     for (const field of ["email", "musicianEmail"]) {
       const email = String(formData.get(field) ?? "").trim().toLowerCase()
       if (PRE_APPROVED_EMAIL_HASHES.includes(await sha256Hex(email))) return true
@@ -260,9 +259,13 @@ export default function CampSignupForm({
           email: String(formData.get("email") ?? ""),
           phone: String(formData.get("phone") ?? ""),
           details: String(formData.get("supportNeedsDetails") ?? ""),
-          ...(copingChecklist ? copingSummary(formData) : {}),
-          ...(preApproved
-            ? { copingLowScores: "None under 5. Pre-approved, sent to payment" }
+          ...(copingChecklist
+            ? (() => {
+                const summary = copingSummary(formData)
+                return preApproved
+                  ? { ...summary, copingLowScores: `Pre-approved, sent to payment. ${summary.copingLowScores}` }
+                  : summary
+              })()
             : {}),
         })
       }
