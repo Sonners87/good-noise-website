@@ -260,7 +260,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:.8}
   font-size:.9375rem;
   font-weight:700;
 }
-.q.has-error input[type="text"]{border-color:var(--error);border-width:3px}
+.q.has-error input[type="text"],.q.has-error textarea{border-color:var(--error);border-width:3px}
 
 /* submit: .gn-btn-primary + .gn-btn-acid-on-ink */
 .actions{margin-top:30px}
@@ -507,83 +507,91 @@ button[type="submit"]:disabled{opacity:.65;cursor:progress}
       </fieldset>
 
       <!-- 7 -->
-      <fieldset class="q">
+      <fieldset class="q" aria-describedby="madeSongBefore-err">
         <legend><span class="q-num">7</span>Before this program, had you ever made an original song with other people?</legend>
         <div class="opts">
-          <label class="opt"><input type="radio" name="madeSongBefore" value="Yes" id="madeSongBefore-1"><span>Yes</span></label>
+          <label class="opt"><input type="radio" name="madeSongBefore" value="Yes" id="madeSongBefore-1" required aria-required="true"><span>Yes</span></label>
           <label class="opt"><input type="radio" name="madeSongBefore" value="No" id="madeSongBefore-2"><span>No</span></label>
         </div>
+        <p class="err" id="madeSongBefore-err" hidden></p>
       </fieldset>
 
       <!-- 8 -->
-      <fieldset class="q">
+      <fieldset class="q" aria-describedby="makeNextMonth-err">
         <legend><span class="q-num">8</span>How likely are you to write or record something of your own in the next month?</legend>
         <div class="opts">
-          <label class="opt"><input type="radio" name="makeNextMonth" value="Not likely" id="makeNextMonth-1"><span>Not likely</span></label>
+          <label class="opt"><input type="radio" name="makeNextMonth" value="Not likely" id="makeNextMonth-1" required aria-required="true"><span>Not likely</span></label>
           <label class="opt"><input type="radio" name="makeNextMonth" value="Maybe" id="makeNextMonth-2"><span>Maybe</span></label>
           <label class="opt"><input type="radio" name="makeNextMonth" value="Likely" id="makeNextMonth-3"><span>Likely</span></label>
           <label class="opt"><input type="radio" name="makeNextMonth" value="Definitely" id="makeNextMonth-4"><span>Definitely</span></label>
         </div>
+        <p class="err" id="makeNextMonth-err" hidden></p>
       </fieldset>
 
       <!-- 9 -->
-      <fieldset class="q">
+      <fieldset class="q" aria-describedby="groupSize-err">
         <legend><span class="q-num">9</span>The group size was:</legend>
         <div class="opts">
-          <label class="opt"><input type="radio" name="groupSize" value="Too small" id="groupSize-1"><span>Too small</span></label>
+          <label class="opt"><input type="radio" name="groupSize" value="Too small" id="groupSize-1" required aria-required="true"><span>Too small</span></label>
           <label class="opt"><input type="radio" name="groupSize" value="About right" id="groupSize-2"><span>About right</span></label>
           <label class="opt"><input type="radio" name="groupSize" value="Too big" id="groupSize-3"><span>Too big</span></label>
         </div>
+        <p class="err" id="groupSize-err" hidden></p>
       </fieldset>
 
       <!-- 10 -->
       <div class="q">
         <label class="q-label" for="bestPart"><span class="q-num">10</span>What was the best part, and why?</label>
         <div class="field">
-          <textarea id="bestPart" name="bestPart" rows="5"></textarea>
+          <textarea id="bestPart" name="bestPart" required aria-required="true" aria-describedby="bestPart-err" rows="5"></textarea>
         </div>
+      <p class="err" id="bestPart-err" hidden></p>
       </div>
 
       <!-- 11 -->
       <div class="q">
         <label class="q-label" for="cutOrChange"><span class="q-num">11</span>What&rsquo;s one thing you&rsquo;d cut or change, and why?</label>
         <div class="field">
-          <input type="text" id="cutOrChange" name="cutOrChange">
+          <input type="text" id="cutOrChange" name="cutOrChange" required aria-required="true" aria-describedby="cutOrChange-err">
         </div>
+      <p class="err" id="cutOrChange-err" hidden></p>
       </div>
 
       <!-- 12 -->
       <div class="q">
         <label class="q-label" for="hopedToDo"><span class="q-num">12</span>Was there anything you hoped to do but didn&rsquo;t get to?</label>
         <div class="field">
-          <input type="text" id="hopedToDo" name="hopedToDo">
+          <input type="text" id="hopedToDo" name="hopedToDo" required aria-required="true" aria-describedby="hopedToDo-err">
         </div>
+      <p class="err" id="hopedToDo-err" hidden></p>
       </div>
 
       <!-- 13 -->
       <div class="q">
         <label class="q-label" for="tellAFriend"><span class="q-num">13</span>What would you tell a friend about this program?</label>
         <div class="field">
-          <input type="text" id="tellAFriend" name="tellAFriend">
+          <input type="text" id="tellAFriend" name="tellAFriend" required aria-required="true" aria-describedby="tellAFriend-err">
         </div>
+      <p class="err" id="tellAFriend-err" hidden></p>
       </div>
 
       <!-- 14 -->
-      <fieldset class="q">
+      <fieldset class="q" aria-describedby="comeBack-err">
         <legend><span class="q-num">14</span>Would you come back?</legend>
         <div class="opts">
-          <label class="opt"><input type="radio" name="comeBack" value="Definitely" id="comeBack-1"><span>Definitely</span></label>
+          <label class="opt"><input type="radio" name="comeBack" value="Definitely" id="comeBack-1" required aria-required="true"><span>Definitely</span></label>
           <label class="opt"><input type="radio" name="comeBack" value="Probably" id="comeBack-2"><span>Probably</span></label>
           <label class="opt"><input type="radio" name="comeBack" value="Not sure" id="comeBack-3"><span>Not sure</span></label>
           <label class="opt"><input type="radio" name="comeBack" value="Probably not" id="comeBack-4"><span>Probably not</span></label>
         </div>
+        <p class="err" id="comeBack-err" hidden></p>
       </fieldset>
 
       <!-- 15 -->
-      <fieldset class="q">
+      <fieldset class="q" aria-describedby="format-err">
         <legend><span class="q-num">15</span>What format would suit you best?</legend>
         <div class="opts">
-          <label class="opt"><input type="radio" name="format" value="Weekly after school" id="format-1"><span>Weekly after school</span></label>
+          <label class="opt"><input type="radio" name="format" value="Weekly after school" id="format-1" required aria-required="true"><span>Weekly after school</span></label>
           <label class="opt"><input type="radio" name="format" value="Holidays, one day" id="format-2"><span>Holidays, one day</span></label>
           <label class="opt"><input type="radio" name="format" value="Holidays, two days" id="format-3"><span>Holidays, two days</span></label>
           <label class="opt"><input type="radio" name="format" value="Holidays, three days" id="format-4"><span>Holidays, three days</span></label>
@@ -592,8 +600,10 @@ button[type="submit"]:disabled{opacity:.65;cursor:progress}
         </div>
         <div class="reveal" id="format-other" hidden>
           <label for="formatOther">Tell me more</label>
-          <input type="text" id="formatOther" name="formatOther">
+          <input type="text" id="formatOther" name="formatOther" aria-describedby="formatOther-err">
+          <p class="err" id="formatOther-err" hidden></p>
         </div>
+        <p class="err" id="format-err" hidden></p>
       </fieldset>
 
       <!-- 16 -->
@@ -632,7 +642,19 @@ button[type="submit"]:disabled{opacity:.65;cursor:progress}
     feltConnected: "Pick the one that fits best.",
     moreConfident: "Pick the one that fits best.",
     feltInvolved: "Pick the one that fits best.",
-    ideasHeard: "Pick the one that fits best."
+    ideasHeard: "Pick the one that fits best.",
+    madeSongBefore: "Pick the one that fits best.",
+    makeNextMonth: "Pick the one that fits best.",
+    groupSize: "Pick the one that fits best.",
+    comeBack: "Pick the one that fits best.",
+    format: "Pick the one that fits best."
+  };
+  /* Required text answers (everything except "Anything else?") */
+  const REQUIRED_TEXT = {
+    bestPart: "Add a few words.",
+    cutOrChange: "Add a few words.",
+    hopedToDo: "Add a few words. \"Nothing\" is fine.",
+    tellAFriend: "Add a few words."
   };
 
   /* ---- checked-state styling (fallback for browsers without :has) ---- */
@@ -699,8 +721,35 @@ button[type="submit"]:disabled{opacity:.65;cursor:progress}
         hideError(name + "-err");
       }
     });
+    Object.keys(REQUIRED_TEXT).forEach(function (name) {
+      const field = document.getElementById(name);
+      if (!field.value.trim()) {
+        showError(name + "-err", REQUIRED_TEXT[name]);
+        problems.push(field);
+      } else {
+        hideError(name + "-err");
+      }
+    });
+    const other = form.querySelector('input[name="format"][value="Other"]');
+    const otherField = document.getElementById("formatOther");
+    if (other.checked && !otherField.value.trim()) {
+      showError("formatOther-err", "Tell us what format you\u2019d like.");
+      problems.push(otherField);
+    } else {
+      hideError("formatOther-err");
+    }
+    problems.sort(function (a, b) {
+      return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+    });
     return problems;
   }
+
+  /* clear a text error as soon as there's something in the field */
+  form.querySelectorAll("textarea, input[type=text]").forEach(function (field) {
+    field.addEventListener("input", function () {
+      if (field.value.trim()) hideError(field.id + "-err");
+    });
+  });
 
   /* ---- payload ---- */
   /* Field names match the form markup above, which is what Netlify
