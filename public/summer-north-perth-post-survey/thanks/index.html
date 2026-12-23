@@ -396,13 +396,17 @@ button[type="submit"]:disabled{opacity:.65;cursor:progress}
 }
 .coming-soon{display:inline-block;margin:6px 0 0;padding:14px 22px;border:2.5px dashed var(--ink);background:#fff;font-family:var(--font-display);font-size:clamp(1.6rem,7vw,2.2rem);line-height:1.1}
 .file-meta{margin-top:14px;font-family:var(--font-util);font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.song{display:flex;align-items:center;gap:18px;margin:6px 0 4px}
+.song{display:flex;align-items:flex-start;gap:18px;margin:6px 0 4px}
 .song-info{flex:1 1 0;min-width:0}
 .song-art{flex:0 0 auto;width:min(42%,230px)}
 .song-cover{display:block;width:100%;height:auto;border:2.5px solid var(--ink);box-shadow:5px 5px 0 0 var(--ink)}
 .thanks .song-title{margin:0;font-family:var(--font-display);font-size:clamp(1.5rem,6.5vw,2.1rem);line-height:1.05}
 .thanks .song-sub{margin:4px 0 16px;font-weight:700;font-size:1.0625rem}
-.btn-soon{width:100%;min-height:56px;padding:12px 14px;font-family:var(--font-util);font-weight:700;font-size:1rem;letter-spacing:.03em;text-transform:uppercase;color:var(--ink);background:var(--acid);border:2.5px solid var(--ink);border-radius:0;box-shadow:5px 5px 0 0 var(--ink);opacity:.6;cursor:not-allowed}
+.btn-dl{display:block;width:100%;padding:14px;text-align:center;font-family:var(--font-util);font-weight:700;font-size:1rem;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;color:var(--ink);background:var(--acid);border:2.5px solid var(--ink);box-shadow:5px 5px 0 0 var(--ink)}
+.btn-dl:hover{background:var(--ink);color:var(--paper)}
+.btn-dl:active{transform:translate(2px,2px);box-shadow:3px 3px 0 0 var(--ink)}
+.btn-dl-alt{background:#fff}
+.live-copy{margin:22px 0 12px;font-size:1rem;line-height:1.4}
 .art-dl{display:block;margin-top:14px;font-family:var(--font-util);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
 </style>
 </head>
@@ -427,9 +431,11 @@ button[type="submit"]:disabled{opacity:.65;cursor:progress}
         <div class="song-info">
           <p class="song-title">Death by Fluffy Bunnies</p>
           <p class="song-sub">This, That and the Other</p>
-          <!-- Placeholder: swap for <a class="btn" href="/audio/....mp3" download="...mp3"> once the song is ready -->
-          <button type="button" class="btn-soon" disabled aria-disabled="true">Download song</button>
-          <p class="file-meta">Your song&rsquo;s coming soon</p>
+          <a class="btn-dl" href="/audio/death-by-fluffy-bunnies-studio.mp3" download="Death by Fluffy Bunnies - This, That and the Other.mp3">Download song</a>
+          <p class="file-meta">MP3 &middot; 9.3 MB &middot; 4:03</p>
+          <p class="live-copy">Here&rsquo;s a copy of the live version from Day One.</p>
+          <a class="btn-dl btn-dl-alt" href="/audio/death-by-fluffy-bunnies-live-day-one.mp3" download="Death by Fluffy Bunnies - Live, Day One.mp3">Download live version</a>
+          <p class="file-meta">MP3 &middot; 10.8 MB &middot; 4:43</p>
         </div>
         <div class="song-art">
           <img class="song-cover" src="death-by-fluffy-bunnies-cover.jpg" alt="Cover art for Death by Fluffy Bunnies, This, That and the Other: the band in black and white on a black and orange poster" width="640" height="640">
