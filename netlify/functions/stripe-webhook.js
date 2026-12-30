@@ -350,6 +350,8 @@ export default async (req) => {
           email: "dave@goodnoiseproject.com.au",
         },
         to: [{ email: customerEmail, name: customerName }],
+        // Silent copy so Dave sees exactly what each customer received.
+        bcc: [{ email: "dave@goodnoiseproject.com.au", name: "Good Noise Project" }],
         subject: program.subject,
         htmlContent: program.html ?? `
           <p>Hey there,</p>
