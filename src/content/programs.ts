@@ -285,7 +285,7 @@ export const northPerth: ProgramConfig = {
   facilitatorHeading: "Who's Running It",
   faqs: sharedFaqs,
   crossLink: {
-    text: "Missed out on December? There's a three-day program in Cockburn in January",
+    text: "Cockburn in January is sold out too. Join its waitlist",
     href: `${HUB_PATH}/cockburn/`,
   },
 
@@ -361,6 +361,12 @@ export const cockburn: ProgramConfig = {
   dates: "Mon 11 – Wed 13 Jan 2027",
   shortDates: "11–13 Jan",
   nearlySoldOut: false,
+  soldOut: {
+    badge: "This program is full",
+    heading: "Join the Waitlist",
+    body: "Every spot for 11 \u2013 13 Jan is taken. Pop your details in and we'll come straight to you if a place opens up from a cancellation \u2014 and you'll be first to hear when the next Good Noise program is announced, before it goes public.",
+    subscribeSource: "program-summer-2026-27-cockburn-waitlist",
+  },
   time: "9:30am – 2:30pm each day",
   venueName: "Cockburn Youth Centre",
   venueLine: "Cockburn Youth Centre\n25 Wentworth Parade, Success WA 6164",
@@ -457,8 +463,8 @@ export const cockburn: ProgramConfig = {
   facilitatorHeading: "Who's Running It",
   faqs: cockburnFaqs,
   crossLink: {
-    text: "North Perth in December is sold out. Join its waitlist",
-    href: `${HUB_PATH}/north-perth/`,
+    text: "Missed out on January? See all the summer programs",
+    href: `${HUB_PATH}/`,
   },
 
   refundPolicy: sharedRefundPolicy,
